@@ -1,4 +1,54 @@
-# Bàn giao Gate A và Gate A+ — Seminar-Dataset-Analysis
+# Bàn giao — Seminar-Dataset-Analysis
+
+## Gate B · Dataset Acquisition & Validation
+
+**Ngày 04/12/2026.** Đã hoàn thành bộ triển khai và chạy smoke test local. Kiểm tra dữ liệu thật thành công cho **SNB Interactive v1 SF0.1**. LiveJournal và NetFlow có báo cáo blocker. Chưa thực thi Gate B trên Colab.
+
+Gate A và A+ đã được nghiệm thu. Theo bằng chứng người dùng và reviewer cung cấp, Colab CPU chạy từ commit `fd13eb86fcb6eabb021889b774c33c2f32946d22`, run `20261204T102229Z-db1769000b85`, Python 3.13.18, 2 CPU logical, khoảng 11 GiB RAM khả dụng ban đầu, 107,6 GiB disk trống, swap 0. 12/12 tests pass, checksum đầu vào/đầu ra và bản lưu Drive pass, workspace lúc audit sạch. Reviewer đối chiếu độc lập ba payload của manifest và bootstrap log.
+
+Workspace bắt đầu Gate B sạch tại `8031021`. Hai commit Colab sau `fd13eb8` chỉ thay đổi `notebooks/00_source_audit.ipynb`. Giữ nguyên bytes và output notebook này làm bằng chứng. Có thể lấy source 00 trước khi thực thi bằng `git show fd13eb8:notebooks/00_source_audit.ipynb`. Notebook source Gate B là 01–03, giữ output rỗng sau các lần smoke local.
+
+### Đã triển khai
+
+| Thay đổi | File |
+| --- | --- |
+| Đọc có giới hạn cho SNAP, SNB và NewSP, lưu raw bất biến, GET tường minh theo allowlist điều khoản và checksum, manifest/verify/publish | `src/seminar_eda/gate_b/`, `scripts/validate_datasets.py` |
+| Cấu hình bản phân phối và quyền tiếp cận, phiên bản và hash SNB khớp SURF, khóa Zstandard và Matplotlib | `configs/datasets.json`, `pyproject.toml`, `uv.lock` |
+| Notebook 01–03 nhập config, trình bày số đo từ bảng thật hoặc hiện blocker, dùng CLI chung | `notebooks/01_livejournal_eda.ipynb`, `02_snb_eda.ipynb`, `03_netflow_eda.ipynb` |
+| Bộ test adapter/workflow, lệnh kiểm và thực thi riêng notebook 01–03 để bảo toàn 00 | `tests/test_gate_b.py`, `scripts/check_notebooks.py` |
+| Hướng dẫn Colab CPU, đề xuất graph contract và hồ sơ audit | `GATE_B_QUICKSTART.md`, `docs/GATE_B_GRAPH_CONTRACT.md`, `docs/SOURCE_INVENTORY.md`, `docs/DATA_DICTIONARY.md`, `docs/DECISIONS.md`, `README.md`, báo cáo này |
+
+### Bằng chứng và giới hạn
+
+| Dataset | Đã kiểm chứng trên dữ liệu thật local | Còn lại |
+| --- | --- | --- |
+| LDBC SNB Interactive v1 | Hai archive R2 SF0.1 tổng 25.367.899 byte. SHA-256 toàn tệp đã đo và khóa trong registry. Kích thước và MD5 từng tệp khớp metadata SURF/CWI Datagen v1.0.0. Đọc tar theo luồng và kiểm 33 bảng. | Lượt chạy chỉ kiểm tới 2.000 dòng mỗi thành viên cho QC schema. Chưa kiểm đầy đủ payload update, toàn vẹn tham chiếu, ghép và replay liên file. |
+| LiveJournal | GET artifact RapidFlow trả 404. Xác nhận các bản SNAP có hướng/vô hướng và schema theo trang chính thức cùng header đã kiểm ở Gate A. Gate B kiểm adapter bằng fixture. | Chưa tìm thấy điều khoản đúng cho hai tệp SNAP. Cần bản được cấp quyền trước khi tính hash thực tế hoặc đo loop, trùng và lỗi trên raw. |
+| NetFlow | Tiếp tục xác nhận blocker HKUST. Kiểm định danh NewSP qua repo chính thức, manifest nhóm và mã graph nguồn. Kiểm adapter ZIP và replay bằng fixture. | Chưa có ZIP được cấp quyền. SHA-256 NewSP trong registry vẫn là hash do nhóm cung cấp. Chưa tính lại hash, kiểm inventory hay replay trên archive thật trong phiên Gate B. |
+
+Run SNB local [20261204T104624Z-eb4a868b8d64](results/snb_interactive_v1/20261204T104624Z-eb4a868b8d64/manifest.json) ghi 8 bảng thực thể, 23 bảng quan hệ và 2 bảng thuộc tính. Kiểm 59.320 dòng snapshot, trong đó có 2.000 dòng chứa ít nhất một trường rỗng. Không thấy dòng sai số trường, UTF-8 lỗi hoặc ID sai định dạng trong phần đã kiểm. Kiểm tiền tố của 2.172 dòng update, gồm toàn bộ 172 dòng person và 2.000 dòng forum. Không thấy prefix sai schema, opcode ngoài nhóm hoặc mốc sự kiện giảm trong phần đã kiểm.
+
+Hai member update nhúng trong snapshot khớp SHA-256 với hai member trong archive stream riêng. Tổng số dòng vật lý toàn bộ stream là **287.330**, còn `updateStream.properties` khai báo **321.484** sự kiện. Chưa có căn cứ gán nguyên nhân hoặc dùng một con số thay cho con số kia. Thời gian chạy local từ raw đã tải khoảng 0,76 giây, peak RSS tiến trình khoảng 83 MiB. Hình có phạm vi tiền tố và lấy giá trị trực tiếp từ bảng CSV. [Bảng số liệu](results/snb_interactive_v1/20261204T104624Z-eb4a868b8d64/summary.csv), [hình PNG](results/snb_interactive_v1/20261204T104624Z-eb4a868b8d64/snb_update_operations.png), [kiểm kê và nguồn tham chiếu](docs/SOURCE_INVENTORY.md).
+
+### Kiểm thử đã chạy
+
+| Lệnh hoặc bước kiểm | Kết quả |
+| --- | --- |
+| `PYTHONPATH=src /tmp/seminar-gate-b-venv/bin/python -m unittest discover -s tests -v` | 23/23 pass trên Python 3.13.11. Bao phủ fixture SNAP/SNB/NewSP, record lỗi, replay, checksum, nguồn thiếu, GET lỗi, prefix gzip và giới hạn bung tar |
+| `/tmp/seminar-uv lock --check --offline --python /tmp/seminar-gate-b-venv/bin/python` với cache local | Pass, 52 mục trong lock |
+| `ruff check --exclude notebooks/00_source_audit.ipynb .` và `ruff format --check --exclude notebooks/00_source_audit.ipynb .` trong venv Gate B | Pass, 25 file đúng định dạng. 00 là notebook bằng chứng ngoài phạm vi lint source |
+| `python scripts/check_notebooks.py --gate-b` và `python scripts/check_notebooks.py --execute-gate-b` trong venv Gate B | Cả ba notebook chạy từ kernel local mới. 02 cho số quan sát thật trên SNB. 01 và 03 xuất trạng thái blocked. Source notebooks không có output lưu |
+| `python scripts/validate_datasets.py --source snb_interactive_v1 --acquire` trong venv Gate B | Lần lấy raw dùng HTTPS GET curl. Lần chạy cuối tái dùng raw sau khi kiểm SHA-256. Kết quả CSV, JSON, SVG và PNG đã kiểm |
+| CLI `--verify` cho cả sáu bản phân phối, `--publish` checkpoint SNB sang đích local mới | Một run success và năm run blocked có checksum hợp lệ. Bản sao local của SNB kiểm lại thành công |
+| `git diff --check` và `git diff --exit-code -- notebooks/00_source_audit.ipynb` | Pass. Giữ nguyên notebook bằng chứng, dữ liệu/artefact raw và kết quả Git ignored |
+
+Lần dò HTTP bằng urllib mặc định cho SNB nhận 403. GET bằng curl chuẩn đạt 200 và tải đúng bytes. Lần thử đầu của giới hạn Zstandard từ chối cửa sổ của file thật. Đã đo cửa sổ Zstandard của hai gói là 4 MiB, đặt giới hạn giải mã hữu hạn phù hợp và kiểm lại với file thật. Đã xem PNG local, đối chiếu giá trị với CSV. Kiểm tra người dùng và Drive trên Colab thuộc bước thực thi tiếp theo, kết quả Gate A+ không thay cho bước đó.
+
+### Bước cần reviewer quyết định
+
+- Xác nhận quyền hoặc cung cấp đường dẫn được phép cho artifact HKUST/SNAP/NewSP. Rà chênh lệch khai báo `num_events` của SNB trước khi dùng stream làm workload.
+- Phê duyệt [đề xuất graph contract](docs/GATE_B_GRAPH_CONTRACT.md) trước khi projection, ghép luồng, ánh xạ nhãn hoặc sampling. Chưa chọn dataset chính.
+- Thực hiện [quickstart Gate B trên Colab CPU](GATE_B_QUICKSTART.md) và gửi các checkpoint đã kiểm. Bản tái chạy từ cache raw luôn tạo run mới. Gate C cần quyết định riêng. Workspace chưa commit hoặc push thay đổi Gate B.
 
 ## Gate A+ — Kiểm chứng local đã hoàn thành
 

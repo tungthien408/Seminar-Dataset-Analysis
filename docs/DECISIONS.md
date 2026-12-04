@@ -12,3 +12,14 @@
 | VISUALIZATION_GUIDELINES yêu cầu dữ liệu thật cho hình và cho phép Diagram Design tùy chọn | Gate A chỉ hiển thị bảng trạng thái. Hình, theme và QA trực quan chờ dữ liệu ở gate sau | Không có hình Gate A |
 
 Các mục cần phê duyệt ở Gate B gồm bản phân phối được phép dùng, hợp đồng projection/nhãn/ID, chuyển cập nhật và đúng phiên bản E1/E2. Các fixture trong phiên này chỉ xác nhận code nền.
+
+## Gate B
+
+| Quyết định | Căn cứ và phạm vi |
+| --- | --- |
+| Chọn SF0.1 và một partition làm lượt kiểm nhỏ | GET R2 thành công và hai archive khớp metadata byte/MD5 SURF Datagen v1.0.0. Chưa duyệt nguồn chính hoặc quy mô benchmark |
+| SNAP và NewSP cần raw được cấp quyền | Tài liệu hiện có xác nhận link công khai và provenance một phần. Chưa có điều khoản sử dụng đúng tệp hoặc bản raw được nhóm cấp quyền cho lần chạy Gate B |
+| Đếm chính xác trong tiền tố | Giữ thứ tự nguồn, ghi số dòng kiểm và scope theo tệp. Tiền tố là giới hạn QC, chưa chọn làm phương pháp sampling. Với SNB, đếm toàn member chỉ cho số dòng vật lý và hash đối chiếu bản sao |
+| So sánh metadata stream riêng | Hai member update của snapshot trùng hash với gói stream. Khai báo `num_events` và số dòng vật lý được ghi riêng, chờ review nguyên nhân chênh lệch |
+| Tiếp tục sau phiên Colab bằng cache raw đã kiểm | Cần kiểm SHA-256 trước mỗi lượt. Mỗi lượt ghi run ID mới, manifest và kết quả cũ giữ nguyên. Không khôi phục trạng thái parser đang đọc dở |
+| Bảo toàn notebook Gate A+ | Hai commit Colab lưu output vào 00. Giữ nguyên 00 ở HEAD làm bằng chứng, dùng bản source tại commit `fd13eb8` để tái tạo Gate A+. Gate B chỉ lint và thực thi source 01–03 theo phạm vi riêng |

@@ -28,3 +28,24 @@ Danh mục SURF/CWI trước đây công bố bản Datagen v1.0.0 (DOI `10.2560
 ## Phương pháp kiểm lại
 
 Đọc danh mục, mã nguồn và metadata GitHub tại commit đã ghi, rồi dùng HTTP HEAD cho đúng URL trong registry. Với SNAP, audit dùng `Range: bytes=0-1023`. HTTP 206 và giải nén gzip phần đầu xác minh header. Giữ nguyên các mã trạng thái theo thời điểm và môi trường truy cập. Khi Gate B được duyệt, ghi số byte thật và SHA-256 sau khi nhận file được phép dùng, kiểm tra thành phần archive, đối chiếu schema từng tệp và xác nhận quyền lưu.
+
+## Cập nhật Gate B · 04/12/2026
+
+### D01 · LiveJournal
+
+GET liên kết artifact được RapidFlow dẫn tới trả 404 trong phiên Gate B. Nguồn SNAP công bố hồ sơ trích dẫn và link tải, chưa thấy điều khoản riêng áp dụng cho hai tệp LiveJournal đã chọn. Giữ hai biến thể SNAP ở trạng thái chờ bản được cấp quyền. Chưa thực hiện GET toàn tệp hoặc phép đo chất lượng trên raw trong Gate B. [SNAP có hướng](https://snap.stanford.edu/data/soc-LiveJournal1.html), [SNAP vô hướng](https://snap.stanford.edu/data/com-LiveJournal.html), [artifact CSM](https://github.com/RapidsAtHKUST/ContinuousSubgraphMatching#datasets-and-querysets).
+
+### D02 · SNB Interactive v1, SF0.1
+
+GET về ba đối tượng SF0.1 trả 200 trong lần kiểm endpoint. Gate B lấy hai archive snapshot và stream theo liên kết R2 của GDC. Cách đọc GET curl chuẩn thành công sau khi lần thử urllib mặc định trả 403. Registry khóa SHA-256 tự đo và ghi metadata checksum MD5 của từng file SURF. Byte size và MD5 đo trên hai bản R2 khớp đúng file được ghi trong bản Datagen 1.0.0 của SURF. `params.ini` của cả hai gói ghi SF0.1, một partition và nhóm CsvBasic. Snapshot dùng StringDateFormatter theo bản phân phối công bố. Không tải gói tham số truy vấn. [Danh mục GDC](https://ldbcouncil.org/benchmarks/snb/datasets/), [DataCite](https://api.datacite.org/dois/10.25606/SURF.03387c29a2d372fb), [metadata snapshot SURF](https://repository.surf.nl/api/records/emrpz-a2x43/files/social_network-sf0.1-CsvBasic-StringDateFormatter.tar.zst), [metadata stream SURF](https://repository.surf.nl/api/records/emrpz-a2x43/files/social_network-sf0.1-numpart-1.tar.zst).
+
+Metadata DataCite nêu đúng LDBC Dataset License. Điều khoản nguồn và chính sách GDC cho phạm vi báo cáo cấu trúc yêu cầu ghi nguồn và phân biệt với kết quả benchmark chính thức. Giới hạn lấy dữ liệu tự động của triển khai là đúng hai tệp đã kiểm. [LDBC Dataset License](https://ldbcouncil.org/licensing/ldbc-data-set-license.txt), [chính sách GDC](https://ldbcouncil.org/benchmarks/fair-use-policies/).
+
+| Raw nén | Byte | SHA-256 đo Gate B |
+| --- | ---: | --- |
+| Snapshot SF0.1 | 19.106.507 | `61dea06f162cda1624edfe55f458ee7f13f532847318d65596fcd7282fc3aff8` |
+| Stream SF0.1, 1 partition | 6.261.392 | `6b2f00952a40119685e5428f798d823a096b577bcbb1b852c2b6f202b7521432` |
+
+### D03 · NetFlow
+
+Cùng liên kết artifact RapidFlow vẫn trả 404. NewSP công bố ZIP tại commit `c5c6eb05ce5059be0fa803d7a29d57cc26060a25`. Chưa tìm thấy điều khoản dành cho archive graph dẫn xuất hoặc bản raw được cấp quyền trong workspace. Mã nguồn ghim commit xác nhận thêm cạnh theo cả hai chiều và lưu khóa endpoint theo thứ tự chuẩn. Adapter dùng cách định danh này để kiểm replay, giữ bytes và thứ tự nguồn. SHA-256 của ZIP và G0/S trong registry vẫn là giá trị từ manifest nhóm đối với NewSP. Gate B chưa tính lại trên bytes thật. [Mã graph NewSP](https://github.com/hnuGraph/NewSP/blob/c5c6eb05ce5059be0fa803d7a29d57cc26060a25/NewSP/graph/graph.cpp), [manifest nhóm](https://github.com/iamqthanq/Seminar_RapidFlow/blob/a9d248183d11d0cb2baf29d49492b54c6a436614/configs/netflow_newsp_manifest.json), [điều khoản đối với trace gốc CAIDA](https://www-old.caida.org/data/passive/passive_2013_dataset.xml).

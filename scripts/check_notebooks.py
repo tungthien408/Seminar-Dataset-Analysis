@@ -10,13 +10,32 @@ from nbclient import NotebookClient
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def execute(path: Path) -> None:
+    notebook = nbformat.read(path, as_version=4)
+    client = NotebookClient(notebook, timeout=240, kernel_name="python3")
+    client.execute(cwd=str(ROOT), env={**os.environ, "SEMINAR_PROJECT_ROOT": str(ROOT)})
+    for cell in notebook.cells:
+        for output in cell.get("outputs", []):
+            if output.output_type == "stream" and output.name == "stdout":
+                print(output.text, end="")
+    print(f"Executed {path.name} in a fresh local kernel without saving cell outputs.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--execute-audit", action="store_true")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--execute-audit", action="store_true")
+    action.add_argument("--gate-b", action="store_true", help="Validate source notebooks 01–03")
+    action.add_argument("--execute-gate-b", action="store_true")
     args = parser.parse_args()
     paths = sorted((ROOT / "notebooks").glob("*.ipynb"))
-    if [path.name[:2] for path in paths] != [f"{index:02}" for index in range(6)]:
-        raise ValueError("Expected six notebooks numbered 00 through 05")
+    if args.gate_b or args.execute_gate_b:
+        paths = [path for path in paths if path.name[:2] in {"01", "02", "03"}]
+        expected = ["01", "02", "03"]
+    else:
+        expected = [f"{index:02}" for index in range(6)]
+    if [path.name[:2] for path in paths] != expected:
+        raise ValueError(f"Expected notebooks numbered {', '.join(expected)}")
     for path in paths:
         notebook = nbformat.read(path, as_version=4)
         nbformat.validate(notebook)
@@ -27,14 +46,10 @@ def main() -> None:
                 compile(cell.source, f"{path.name}:{cell.id}", "exec")
         print(f"Validated {path.name}")
     if args.execute_audit:
-        notebook = nbformat.read(paths[0], as_version=4)
-        client = NotebookClient(notebook, timeout=60, kernel_name="python3")
-        client.execute(cwd=str(ROOT), env={**os.environ, "SEMINAR_PROJECT_ROOT": str(ROOT)})
-        for cell in notebook.cells:
-            for output in cell.get("outputs", []):
-                if output.output_type == "stream" and output.name == "stdout":
-                    print(output.text, end="")
-        print("Executed audit in a fresh local kernel. Source notebooks were untouched.")
+        execute(paths[0])
+    if args.execute_gate_b:
+        for path in paths:
+            execute(path)
 
 
 if __name__ == "__main__":

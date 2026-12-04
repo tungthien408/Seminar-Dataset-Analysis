@@ -30,6 +30,18 @@
       "source_reported_graph": {
         "vertices": 4847571,
         "edges": 68993773
+      },
+      "gate_b": {
+        "adapter": "snap",
+        "download_allowed": false,
+        "inputs": [
+          "soc-LiveJournal1.txt.gz"
+        ],
+        "directed": true,
+        "terms_url": null,
+        "blocker": "Chưa tìm được điều khoản riêng cho tệp SNAP này. Chỉ đọc bản được cấp quyền kèm tham chiếu quyền sử dụng.",
+        "row_limit": 50000,
+        "access_status": "rights_unresolved"
       }
     },
     {
@@ -61,6 +73,18 @@
       "source_reported_graph": {
         "vertices": 3997962,
         "edges": 34681189
+      },
+      "gate_b": {
+        "adapter": "snap",
+        "download_allowed": false,
+        "inputs": [
+          "com-lj.ungraph.txt.gz"
+        ],
+        "directed": false,
+        "terms_url": null,
+        "blocker": "Chưa tìm được điều khoản riêng cho tệp SNAP này. Chỉ đọc bản được cấp quyền kèm tham chiếu quyền sử dụng.",
+        "row_limit": 50000,
+        "access_status": "rights_unresolved"
       }
     },
     {
@@ -87,29 +111,41 @@
         "edges_approx": 42900000,
         "vertex_label_count": 30,
         "edge_label_count": 1
+      },
+      "gate_b": {
+        "adapter": null,
+        "download_allowed": false,
+        "inputs": [],
+        "terms_url": null,
+        "blocker": "GET của liên kết HKUST trả 404 trong phiên Gate B. Chưa có bản artifact được cấp quyền.",
+        "row_limit": 2000,
+        "access_status": "artifact_unavailable"
       }
     },
     {
       "id": "snb_interactive_v1",
       "dataset": "D02",
-      "version": "Interactive v1; Datagen của từng archive R2 chưa đối chiếu",
-      "license": null,
+      "version": "SNB Interactive v1; Datagen 1.0.0 (SURF/CWI match for the two SF0.1 archives)",
+      "license": "LDBC Dataset license (2022-03-15); GDC Trademark and Fair Use Policy",
       "schema": "CsvBasic + StringDateFormatter cho đồ thị ban đầu, CSV theo loại thực thể/quan hệ và stream thao tác v1. Chưa đọc header archive.",
       "checked_on": "2026-12-04",
       "evidence_status": "source_reported",
       "access_status": "head_failed",
       "adapter_status": "blocked",
-      "blocker": "Xác minh quyền/khả năng tải, Datagen, schema từng file và quy tắc projection/chuyển thao tác; HTTP HEAD R2 403 trong phiên này.",
+      "blocker": "Giới hạn Gate B ở snapshot và stream SF0.1 đã xác minh. SF khác, projection, xử lý chênh lệch số sự kiện và ghép luồng chờ review.",
       "files": [
         {
           "name": "social_network-sf0.1-CsvBasic-StringDateFormatter.tar.zst",
           "role": "initial_graph",
           "url": "https://datasets.ldbcouncil.org/snb-interactive-v1/social_network-sf0.1-CsvBasic-StringDateFormatter.tar.zst",
-          "compressed_bytes": null,
+          "compressed_bytes": 19106507,
           "expanded_bytes": null,
-          "sha256": null,
-          "file_evidence": "URL từ danh mục GDC, HEAD bị từ chối trong phiên audit",
-          "http_head_status": 403
+          "sha256": "61dea06f162cda1624edfe55f458ee7f13f532847318d65596fcd7282fc3aff8",
+          "file_evidence": "GET R2 200; khớp bytes và MD5 SURF/CWI; SHA-256 toàn tệp đo tại Gate B",
+          "http_head_status": 403,
+          "http_get_status": 200,
+          "provider_md5": "0d4274684476aa29e1f323045cb9e9f1",
+          "provider_file_metadata_url": "https://repository.surf.nl/api/records/emrpz-a2x43/files/social_network-sf0.1-CsvBasic-StringDateFormatter.tar.zst"
         },
         {
           "name": "social_network-sf0.3-CsvBasic-StringDateFormatter.tar.zst",
@@ -135,11 +171,14 @@
           "name": "social_network-sf0.1-numpart-1.tar.zst",
           "role": "update_stream",
           "url": "https://datasets.ldbcouncil.org/snb-interactive-v1-updates/social_network-sf0.1-numpart-1.tar.zst",
-          "compressed_bytes": null,
+          "compressed_bytes": 6261392,
           "expanded_bytes": null,
-          "sha256": null,
-          "file_evidence": "URL từ danh mục GDC, HEAD bị từ chối trong phiên audit",
-          "http_head_status": 403
+          "sha256": "6b2f00952a40119685e5428f798d823a096b577bcbb1b852c2b6f202b7521432",
+          "file_evidence": "GET R2 200; khớp bytes và MD5 SURF/CWI; SHA-256 toàn tệp đo tại Gate B",
+          "http_head_status": 403,
+          "http_get_status": 200,
+          "provider_md5": "350d55392ae4b40fcf285dd81928c237",
+          "provider_file_metadata_url": "https://repository.surf.nl/api/records/emrpz-a2x43/files/social_network-sf0.1-numpart-1.tar.zst"
         },
         {
           "name": "social_network-sf0.3-numpart-1.tar.zst",
@@ -165,11 +204,12 @@
           "name": "substitution_parameters-sf0.1.tar.zst",
           "role": "substitution_parameters",
           "url": "https://datasets.ldbcouncil.org/snb-interactive-v1-parameters/substitution_parameters-sf0.1.tar.zst",
-          "compressed_bytes": null,
+          "compressed_bytes": 203161,
           "expanded_bytes": null,
           "sha256": null,
-          "file_evidence": "URL từ danh mục GDC, HEAD bị từ chối trong phiên audit",
-          "http_head_status": 403
+          "file_evidence": "HEAD 403 ở Gate A; GET 200 Content-Length ở Gate B",
+          "http_head_status": 403,
+          "http_get_status": 200
         },
         {
           "name": "substitution_parameters-sf0.3.tar.zst",
@@ -199,7 +239,11 @@
         "https://github.com/ldbc/ldbc_snb_interactive_v1_impls",
         "https://ldbcouncil.org/data-sets-surf-repository/surf/",
         "https://repository.surfsara.nl/datasets/cwi/ldbc-snb-interactive-v1-datagen-v100",
-        "https://ldbcouncil.org/ldbc_snb_docs/ldbc-snb-specification.pdf#page=158"
+        "https://ldbcouncil.org/ldbc_snb_docs/ldbc-snb-specification.pdf#page=158",
+        "https://api.datacite.org/dois/10.25606/SURF.03387c29a2d372fb",
+        "https://repository.surf.nl/records/emrpz-a2x43",
+        "https://ldbcouncil.org/licensing/ldbc-data-set-license.txt",
+        "https://ldbcouncil.org/benchmarks/fair-use-policies/"
       ],
       "candidate_scale_factors": [
         "0.1",
@@ -213,6 +257,20 @@
         "license_as_listed": "LDBC Data set license",
         "sf0_1_initial_archive_display_size": "18.22 MB",
         "equivalence_to_r2": "unverified"
+      },
+      "gate_b": {
+        "adapter": "snb",
+        "download_allowed": true,
+        "max_expanded_bytes": 268435456,
+        "inputs": [
+          "social_network-sf0.1-CsvBasic-StringDateFormatter.tar.zst",
+          "social_network-sf0.1-numpart-1.tar.zst"
+        ],
+        "terms_url": "https://ldbcouncil.org/licensing/ldbc-data-set-license.txt",
+        "terms_scope": "Phân tích nghiên cứu có ghi nguồn. Chính sách GDC áp dụng khi trình bày kết quả.",
+        "edition_evidence": "Hai file SF0.1 R2 khớp kích thước và MD5 của từng file trên API SURF/CWI Datagen v1.0.0. SHA-256 đo tại Gate B dùng để khóa bản sao.",
+        "row_limit": 2000,
+        "access_status": "get_verified"
       }
     },
     {
@@ -240,6 +298,15 @@
         "edges_approx": 2900000,
         "vertex_label_count": 1,
         "edge_label_count": 7
+      },
+      "gate_b": {
+        "adapter": null,
+        "download_allowed": false,
+        "inputs": [],
+        "terms_url": null,
+        "blocker": "GET của liên kết HKUST trả 404 trong phiên Gate B. Chưa có bản artifact được cấp quyền.",
+        "row_limit": 2000,
+        "access_status": "artifact_unavailable"
       }
     },
     {
@@ -357,6 +424,22 @@
         "vertex_label_count": 1,
         "edge_label_count": 8,
         "insertion_stream_updates": 10000
+      },
+      "gate_b": {
+        "adapter": "newsp",
+        "download_allowed": false,
+        "inputs": [
+          "netflow.zip"
+        ],
+        "terms_url": null,
+        "max_expanded_bytes": 536870912,
+        "blocker": "NewSP công bố archive nhưng chưa tìm được điều khoản dữ liệu dẫn xuất. Cần bản đã được nhóm cấp quyền và tham chiếu quyền sử dụng.",
+        "row_limit": 10000,
+        "member_sha256": {
+          "Ndata.graph": "bfedd2cab6d2c460141da945e77b0be39ae24c74d9a28b9394a38ee35b652fc6",
+          "Ninsertion.graph": "e45f2d908eaed5098653d4635076bef0152438014ad6e3aa03df522cef85ab05"
+        },
+        "access_status": "rights_unresolved"
       }
     }
   ]

@@ -3,7 +3,7 @@ name = "seminar-eda"
 version = "0.1.0"
 description = "Reproducible graph dataset source audit and EDA for the seminar"
 requires-python = ">=3.12,<3.15"
-dependencies = []
+dependencies = ["matplotlib==3.10.8", "zstandard==0.25.0"]
 
 [dependency-groups]
 dev = [
