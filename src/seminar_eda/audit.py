@@ -39,6 +39,7 @@ def _environment(paths: SessionPaths) -> dict[str, Any]:
     paths.work.mkdir(parents=True, exist_ok=True)
     return {
         "python": platform.python_version(),
+        "python_executable": sys.executable,
         "platform": platform.platform(),
         "cpu_logical": os.process_cpu_count() if sys.version_info >= (3, 13) else os.cpu_count(),
         "ram_bytes": _memory_bytes(),

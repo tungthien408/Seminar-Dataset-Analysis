@@ -23,7 +23,7 @@
 
 ## Kết quả audit
 
-- `environment.json` ghi Python, platform, package đang cài, CPU logical, RAM host/giới hạn cgroup v2 khi lấy được và disk free dưới work/output. RAM và disk dùng byte. RAM host và giới hạn cgroup là các mốc riêng. Khóa chưa đo được có thể vắng.
+- `environment.json` ghi phiên bản Python, `python_executable` của tiến trình audit, platform, package đang cài, CPU logical, RAM host/giới hạn cgroup v2 khi lấy được và disk free dưới work/output. RAM và disk dùng byte. RAM host và giới hạn cgroup là các mốc riêng. Khóa chưa đo được có thể vắng. Checkpoint từ trước Gate A+ chưa có `python_executable`.
 - `source_audit.json` ghi bản kê môi trường, registry đã xác thực và pilot proposal, không có phép đo graph.
 - `run.log` ghi các bước audit và lỗi nếu có. `failure.json` ghi trạng thái, thời gian và lý do khi phát hiện lỗi sau khi tạo run.
 - `manifest.json` ghi ID run, timestamp UTC, Git commit/dirty (có thể `null` nếu là bản chụp không Git), hash registry/pilot/lock, phương pháp, giây thực thi, peak RSS của tiến trình theo byte nếu có và SHA-256 của ba tệp output. `dataset_analysis_status` là `not_run`. `success` áp dụng cho checkpoint audit metadata và xuất hiện sau khi kiểm tra nội dung đầu ra. Khi lưu bền vững, lệnh publish kiểm tra lại toàn bộ file tại đích.

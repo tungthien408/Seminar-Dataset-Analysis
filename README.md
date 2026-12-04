@@ -1,8 +1,8 @@
 # Seminar-Dataset-Analysis
 
-Dự án EDA đồ thị phục vụ nghiên cứu Approximate Continuous Subgraph Matching với RapidFlow + Framework và RapidFlow-APX. Workspace hiện ở **Gate A**. Audit bao phủ LiveJournal, LDBC SNB Interactive và NetFlow ở cấp nguồn, provenance và hợp đồng đầu vào.
+Dự án EDA đồ thị phục vụ nghiên cứu Approximate Continuous Subgraph Matching với RapidFlow + Framework và RapidFlow-APX. Workspace đang kiểm chứng **Gate A+** sau khi bàn giao Gate A. Audit bao phủ LiveJournal, LDBC SNB Interactive và NetFlow ở cấp nguồn, provenance và hợp đồng đầu vào.
 
-- [Hướng dẫn chạy local và Colab CPU](docs/EXECUTION_GUIDE.md)
+- [Quickstart Gate A+ trên Colab CPU](COLAB_QUICKSTART.md) và [hướng dẫn chạy local](docs/EXECUTION_GUIDE.md)
 - [Kiểm kê nguồn](docs/SOURCE_INVENTORY.md) và [registry](configs/datasets.json)
 - [Hợp đồng E1/E2 đã kiểm tra](docs/ALGORITHM_CONTRACT.md)
 - [Từ điển dữ liệu](docs/DATA_DICTIONARY.md) và [quyết định Gate A](docs/DECISIONS.md)

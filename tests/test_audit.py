@@ -1,6 +1,7 @@
 import json
 import os
 import shutil
+import sys
 import tempfile
 from pathlib import Path
 from unittest import TestCase
@@ -56,6 +57,8 @@ class AuditTests(TestCase):
             self.assertNotEqual(run, other_run)
             manifest = verify_checkpoint(run)
             self.assertEqual(manifest["dataset_analysis_status"], "not_run")
+            environment = json.loads((run / "environment.json").read_text(encoding="utf-8"))
+            self.assertEqual(environment["python_executable"], sys.executable)
             published = copy_checkpoint(run, root / "persistent")
             self.assertEqual(manifest, verify_checkpoint(published))
             with self.assertRaises(FileExistsError):
