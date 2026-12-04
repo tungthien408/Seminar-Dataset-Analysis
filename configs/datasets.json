@@ -1,0 +1,363 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "livejournal_snap_directed",
+      "dataset": "D01",
+      "version": null,
+      "license": null,
+      "schema": "Có hướng. Header và mẫu đầu file xác nhận cặp ID nguyên, tab, chú thích #.",
+      "checked_on": "2026-12-04",
+      "evidence_status": "source_reported",
+      "access_status": "head_ok",
+      "adapter_status": "blocked",
+      "blocker": "Cần chốt biến thể, quyền dùng, SHA-256 toàn tệp và chính sách projection/nhãn trước khi triển khai adapter.",
+      "files": [
+        {
+          "name": "soc-LiveJournal1.txt.gz",
+          "role": "edge_list",
+          "url": "https://snap.stanford.edu/data/soc-LiveJournal1.txt.gz",
+          "compressed_bytes": 259619239,
+          "expanded_bytes": null,
+          "sha256": null,
+          "file_evidence": "HEAD Content-Length; GET range 0–1023 xác minh header, không xác minh toàn tệp",
+          "http_head_status": 200
+        }
+      ],
+      "references": [
+        "https://snap.stanford.edu/data/soc-LiveJournal1.html"
+      ],
+      "source_reported_graph": {
+        "vertices": 4847571,
+        "edges": 68993773
+      }
+    },
+    {
+      "id": "livejournal_snap_undirected",
+      "dataset": "D01",
+      "version": null,
+      "license": null,
+      "schema": "Vô hướng, thành phần liên thông lớn nhất theo SNAP. Header và mẫu đầu file xác nhận cặp ID nguyên, tab, chú thích #.",
+      "checked_on": "2026-12-04",
+      "evidence_status": "source_reported",
+      "access_status": "head_ok",
+      "adapter_status": "blocked",
+      "blocker": "Cần chốt biến thể, quyền dùng, SHA-256 toàn tệp và chính sách projection/nhãn trước khi triển khai adapter.",
+      "files": [
+        {
+          "name": "com-lj.ungraph.txt.gz",
+          "role": "edge_list",
+          "url": "https://snap.stanford.edu/data/bigdata/communities/com-lj.ungraph.txt.gz",
+          "compressed_bytes": 124262769,
+          "expanded_bytes": null,
+          "sha256": null,
+          "file_evidence": "HEAD Content-Length; GET range 0–1023 xác minh header, không xác minh toàn tệp",
+          "http_head_status": 200
+        }
+      ],
+      "references": [
+        "https://snap.stanford.edu/data/com-LiveJournal.html"
+      ],
+      "source_reported_graph": {
+        "vertices": 3997962,
+        "edges": 34681189
+      }
+    },
+    {
+      "id": "livejournal_rapidflow",
+      "dataset": "D01",
+      "version": "PVLDB 2022, định danh phiên bản archive chưa rõ",
+      "license": null,
+      "schema": "Paper §6.1 mô tả đồ thị tĩnh được gán nhãn đỉnh và tạo stream tổng hợp. Schema file thực tế chưa xác minh.",
+      "checked_on": "2026-12-04",
+      "evidence_status": "source_reported",
+      "access_status": "blocked",
+      "adapter_status": "blocked",
+      "blocker": "Liên kết HKUST HEAD 404, chưa liệt kê được filename hoặc lấy checksum/quyền dữ liệu.",
+      "files": [],
+      "references": [
+        "https://shixuansun.github.io/files/VLDB2022_RapidFlow_Report.pdf",
+        "https://github.com/shixuansun/RapidFlow/tree/2ea4f4c35bcee95940a5e6c17a74a2a111afc2c1",
+        "https://github.com/RapidsAtHKUST/ContinuousSubgraphMatching/tree/6118049cca9b10046aed5ddd045e207c71dc53a9",
+        "https://hkustconnect-my.sharepoint.com/:f:/g/personal/xsunax_connect_ust_hk/Et-cxVY7l5FCoZoKeDyMzmQBaCBn8ffbPFFQfIFOqGIodA?e=4vT3OI"
+      ],
+      "distribution_http_head_status": 404,
+      "source_reported_graph": {
+        "vertices_approx": 4900000,
+        "edges_approx": 42900000,
+        "vertex_label_count": 30,
+        "edge_label_count": 1
+      }
+    },
+    {
+      "id": "snb_interactive_v1",
+      "dataset": "D02",
+      "version": "Interactive v1; Datagen của từng archive R2 chưa đối chiếu",
+      "license": null,
+      "schema": "CsvBasic + StringDateFormatter cho đồ thị ban đầu, CSV theo loại thực thể/quan hệ và stream thao tác v1. Chưa đọc header archive.",
+      "checked_on": "2026-12-04",
+      "evidence_status": "source_reported",
+      "access_status": "head_failed",
+      "adapter_status": "blocked",
+      "blocker": "Xác minh quyền/khả năng tải, Datagen, schema từng file và quy tắc projection/chuyển thao tác; HTTP HEAD R2 403 trong phiên này.",
+      "files": [
+        {
+          "name": "social_network-sf0.1-CsvBasic-StringDateFormatter.tar.zst",
+          "role": "initial_graph",
+          "url": "https://datasets.ldbcouncil.org/snb-interactive-v1/social_network-sf0.1-CsvBasic-StringDateFormatter.tar.zst",
+          "compressed_bytes": null,
+          "expanded_bytes": null,
+          "sha256": null,
+          "file_evidence": "URL từ danh mục GDC, HEAD bị từ chối trong phiên audit",
+          "http_head_status": 403
+        },
+        {
+          "name": "social_network-sf0.3-CsvBasic-StringDateFormatter.tar.zst",
+          "role": "initial_graph",
+          "url": "https://datasets.ldbcouncil.org/snb-interactive-v1/social_network-sf0.3-CsvBasic-StringDateFormatter.tar.zst",
+          "compressed_bytes": null,
+          "expanded_bytes": null,
+          "sha256": null,
+          "file_evidence": "URL từ danh mục GDC, HEAD bị từ chối trong phiên audit",
+          "http_head_status": 403
+        },
+        {
+          "name": "social_network-sf1-CsvBasic-StringDateFormatter.tar.zst",
+          "role": "initial_graph",
+          "url": "https://datasets.ldbcouncil.org/snb-interactive-v1/social_network-sf1-CsvBasic-StringDateFormatter.tar.zst",
+          "compressed_bytes": null,
+          "expanded_bytes": null,
+          "sha256": null,
+          "file_evidence": "URL từ danh mục GDC, HEAD bị từ chối trong phiên audit",
+          "http_head_status": 403
+        },
+        {
+          "name": "social_network-sf0.1-numpart-1.tar.zst",
+          "role": "update_stream",
+          "url": "https://datasets.ldbcouncil.org/snb-interactive-v1-updates/social_network-sf0.1-numpart-1.tar.zst",
+          "compressed_bytes": null,
+          "expanded_bytes": null,
+          "sha256": null,
+          "file_evidence": "URL từ danh mục GDC, HEAD bị từ chối trong phiên audit",
+          "http_head_status": 403
+        },
+        {
+          "name": "social_network-sf0.3-numpart-1.tar.zst",
+          "role": "update_stream",
+          "url": "https://datasets.ldbcouncil.org/snb-interactive-v1-updates/social_network-sf0.3-numpart-1.tar.zst",
+          "compressed_bytes": null,
+          "expanded_bytes": null,
+          "sha256": null,
+          "file_evidence": "URL từ danh mục GDC, HEAD bị từ chối trong phiên audit",
+          "http_head_status": 403
+        },
+        {
+          "name": "social_network-sf1-numpart-1.tar.zst",
+          "role": "update_stream",
+          "url": "https://datasets.ldbcouncil.org/snb-interactive-v1-updates/social_network-sf1-numpart-1.tar.zst",
+          "compressed_bytes": null,
+          "expanded_bytes": null,
+          "sha256": null,
+          "file_evidence": "URL từ danh mục GDC, HEAD bị từ chối trong phiên audit",
+          "http_head_status": 403
+        },
+        {
+          "name": "substitution_parameters-sf0.1.tar.zst",
+          "role": "substitution_parameters",
+          "url": "https://datasets.ldbcouncil.org/snb-interactive-v1-parameters/substitution_parameters-sf0.1.tar.zst",
+          "compressed_bytes": null,
+          "expanded_bytes": null,
+          "sha256": null,
+          "file_evidence": "URL từ danh mục GDC, HEAD bị từ chối trong phiên audit",
+          "http_head_status": 403
+        },
+        {
+          "name": "substitution_parameters-sf0.3.tar.zst",
+          "role": "substitution_parameters",
+          "url": "https://datasets.ldbcouncil.org/snb-interactive-v1-parameters/substitution_parameters-sf0.3.tar.zst",
+          "compressed_bytes": null,
+          "expanded_bytes": null,
+          "sha256": null,
+          "file_evidence": "URL từ danh mục GDC, HEAD bị từ chối trong phiên audit",
+          "http_head_status": 403
+        },
+        {
+          "name": "substitution_parameters-sf1.tar.zst",
+          "role": "substitution_parameters",
+          "url": "https://datasets.ldbcouncil.org/snb-interactive-v1-parameters/substitution_parameters-sf1.tar.zst",
+          "compressed_bytes": null,
+          "expanded_bytes": null,
+          "sha256": null,
+          "file_evidence": "URL từ danh mục GDC, HEAD bị từ chối trong phiên audit",
+          "http_head_status": 403
+        }
+      ],
+      "references": [
+        "https://ldbcouncil.org/benchmarks/snb/datasets/",
+        "https://ldbcouncil.org/benchmarks/snb/interactive/",
+        "https://ldbcouncil.org/resources/datasets/",
+        "https://github.com/ldbc/ldbc_snb_interactive_v1_impls",
+        "https://ldbcouncil.org/data-sets-surf-repository/surf/",
+        "https://repository.surfsara.nl/datasets/cwi/ldbc-snb-interactive-v1-datagen-v100",
+        "https://ldbcouncil.org/ldbc_snb_docs/ldbc-snb-specification.pdf#page=158"
+      ],
+      "candidate_scale_factors": [
+        "0.1",
+        "0.3",
+        "1"
+      ],
+      "stream_partitions_candidate": 1,
+      "related_edition": {
+        "version": "Datagen v1.0.0 (SURF/CWI)",
+        "doi": "10.25606/SURF.03387c29a2d372fb",
+        "license_as_listed": "LDBC Data set license",
+        "sf0_1_initial_archive_display_size": "18.22 MB",
+        "equivalence_to_r2": "unverified"
+      }
+    },
+    {
+      "id": "netflow_rapidflow",
+      "dataset": "D03",
+      "version": "PVLDB 2022, định danh phiên bản archive chưa rõ",
+      "license": null,
+      "schema": "Paper §6.1 dẫn trace thụ động CAIDA 2013. Graph động có nhãn, schema của bản phát hành chưa xác minh.",
+      "checked_on": "2026-12-04",
+      "evidence_status": "source_reported",
+      "access_status": "blocked",
+      "adapter_status": "blocked",
+      "blocker": "Liên kết HKUST HEAD 404; cần quyền, file G0/S/Q và xác minh thứ tự, timestamp, chuyển đổi từ CAIDA.",
+      "files": [],
+      "references": [
+        "https://shixuansun.github.io/files/VLDB2022_RapidFlow_Report.pdf",
+        "https://github.com/shixuansun/RapidFlow/tree/2ea4f4c35bcee95940a5e6c17a74a2a111afc2c1",
+        "https://github.com/RapidsAtHKUST/ContinuousSubgraphMatching/tree/6118049cca9b10046aed5ddd045e207c71dc53a9",
+        "https://hkustconnect-my.sharepoint.com/:f:/g/personal/xsunax_connect_ust_hk/Et-cxVY7l5FCoZoKeDyMzmQBaCBn8ffbPFFQfIFOqGIodA?e=4vT3OI",
+        "https://www-old.caida.org/data/passive/passive_2013_dataset.xml"
+      ],
+      "distribution_http_head_status": 404,
+      "source_reported_graph": {
+        "vertices_approx": 3100000,
+        "edges_approx": 2900000,
+        "vertex_label_count": 1,
+        "edge_label_count": 7
+      }
+    },
+    {
+      "id": "netflow_newsp",
+      "dataset": "D03",
+      "version": "ICDE 2024, c5c6eb05ce5059be0fa803d7a29d57cc26060a25",
+      "license": null,
+      "schema": "Theo manifest nhóm, graph v ID LABEL/e U V LABEL, stream cạnh e/-e, query riêng. Không suy ra timestamp.",
+      "checked_on": "2026-12-04",
+      "evidence_status": "source_reported",
+      "access_status": "head_ok",
+      "adapter_status": "blocked",
+      "blocker": "Cần đối chiếu archive và file local được phép dùng, giấy phép và provenance; khác bản RapidFlow theo nhãn và workload công bố.",
+      "files": [
+        {
+          "name": "netflow.zip",
+          "role": "archive",
+          "url": "https://raw.githubusercontent.com/hnuGraph/NewSP/c5c6eb05ce5059be0fa803d7a29d57cc26060a25/netflow.zip",
+          "compressed_bytes": 41559499,
+          "expanded_bytes": null,
+          "sha256": "19460c5a69723ba108c484de26da79a616edff915f76de3f6bca7f6a12f4e66a",
+          "file_evidence": "Kích thước từ Git tree và HEAD; SHA-256 do nhóm báo cáo",
+          "http_head_status": 200
+        },
+        {
+          "name": "Ndata.graph",
+          "role": "initial_graph",
+          "url": null,
+          "compressed_bytes": null,
+          "expanded_bytes": null,
+          "sha256": "bfedd2cab6d2c460141da945e77b0be39ae24c74d9a28b9394a38ee35b652fc6",
+          "file_evidence": "Manifest nhóm",
+          "http_head_status": null
+        },
+        {
+          "name": "Ninsertion.graph",
+          "role": "insertion_stream",
+          "url": null,
+          "compressed_bytes": null,
+          "expanded_bytes": null,
+          "sha256": "e45f2d908eaed5098653d4635076bef0152438014ad6e3aa03df522cef85ab05",
+          "file_evidence": "Manifest nhóm",
+          "http_head_status": null
+        },
+        {
+          "name": "Ndeletion10.graph",
+          "role": "mixed_stream",
+          "url": null,
+          "compressed_bytes": null,
+          "expanded_bytes": null,
+          "sha256": null,
+          "file_evidence": "README nhóm",
+          "http_head_status": null
+        },
+        {
+          "name": "Ndeletion20.graph",
+          "role": "mixed_stream",
+          "url": null,
+          "compressed_bytes": null,
+          "expanded_bytes": null,
+          "sha256": null,
+          "file_evidence": "README nhóm",
+          "http_head_status": null
+        },
+        {
+          "name": "Ndeletion30.graph",
+          "role": "mixed_stream",
+          "url": null,
+          "compressed_bytes": null,
+          "expanded_bytes": null,
+          "sha256": null,
+          "file_evidence": "README nhóm",
+          "http_head_status": null
+        },
+        {
+          "name": "Ndeletion40.graph",
+          "role": "mixed_stream",
+          "url": null,
+          "compressed_bytes": null,
+          "expanded_bytes": null,
+          "sha256": null,
+          "file_evidence": "README nhóm",
+          "http_head_status": null
+        },
+        {
+          "name": "Ndeletion50.graph",
+          "role": "mixed_stream",
+          "url": null,
+          "compressed_bytes": null,
+          "expanded_bytes": null,
+          "sha256": null,
+          "file_evidence": "README nhóm",
+          "http_head_status": null
+        },
+        {
+          "name": "Nquery/",
+          "role": "queries",
+          "url": null,
+          "compressed_bytes": null,
+          "expanded_bytes": null,
+          "sha256": null,
+          "file_evidence": "Manifest nhóm",
+          "http_head_status": null
+        }
+      ],
+      "references": [
+        "https://github.com/hnuGraph/NewSP/tree/c5c6eb05ce5059be0fa803d7a29d57cc26060a25",
+        "https://github.com/iamqthanq/Seminar_RapidFlow/blob/a9d248183d11d0cb2baf29d49492b54c6a436614/configs/netflow_newsp_manifest.json",
+        "https://www-old.caida.org/data/passive/passive_2013_dataset.xml"
+      ],
+      "git_blob_sha1": "414d90ec03795bfaa1a7e109f398a8412700549a",
+      "source_reported_graph": {
+        "vertices": 3114895,
+        "edges": 2849732,
+        "vertex_label_count": 1,
+        "edge_label_count": 8,
+        "insertion_stream_updates": 10000
+      }
+    }
+  ]
+}

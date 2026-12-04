@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "status": "proposed",
+  "target_vertices": [10000, 50000],
+  "seeds": [42, 43, 44],
+  "methods": ["uniform_vertex_induced", "multi_start_traversal"]
+}

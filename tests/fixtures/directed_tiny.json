@@ -1,0 +1,11 @@
+{
+  "kind": "synthetic_test_fixture",
+  "directed": true,
+  "vertices": [[10, "a"], [30, "b"], [50, "a"], [90, "isolated"]],
+  "edges": [[10, 30, "x"], [30, 10, "y"], [30, 50, "x"]],
+  "updates": [
+    ["delete", 30, 10, "y"],
+    ["insert", 50, 10, "z"],
+    ["insert", 30, 10, "w"]
+  ]
+}
