@@ -1,4 +1,4 @@
-"""Acquire only verified, explicitly selected archives and keep raw files immutable."""
+"""Acquire approved archives and keep existing raw files immutable."""
 
 import json
 import os
@@ -20,12 +20,17 @@ def input_specs(source: dict[str, Any]) -> list[dict[str, Any]]:
     return [configured[name] for name in source["gate_b"]["inputs"]]
 
 
-def acquire_inputs(source: dict[str, Any], raw: Path) -> None:
+def acquire_inputs(source: dict[str, Any], raw: Path, *, gate_b1: bool = False) -> None:
     gate = source["gate_b"]
-    if not gate["download_allowed"] or not gate["terms_url"]:
+    approved = (
+        gate.get("b1_acquisition", False)
+        if gate_b1
+        else (gate["download_allowed"] and bool(gate["terms_url"]))
+    )
+    if not approved:
         raise SourceBlockedError(gate.get("blocker", "Download terms are unresolved"))
     specs = input_specs(source)
-    needed = sum(item["compressed_bytes"] for item in specs)
+    needed = sum(item["compressed_bytes"] for item in specs if not (raw / item["name"]).exists())
     raw.mkdir(parents=True, exist_ok=True)
     if shutil.disk_usage(raw).free < needed + MIN_WORK_DISK_BYTES:
         raise OSError("Insufficient disk for compressed inputs and audit reserve")
@@ -58,7 +63,7 @@ def _download(item: dict[str, Any], destination: Path) -> None:
                 "--connect-timeout",
                 "15",
                 "--max-time",
-                "180",
+                "900",
                 "--write-out",
                 "%{http_code}",
                 "--output",

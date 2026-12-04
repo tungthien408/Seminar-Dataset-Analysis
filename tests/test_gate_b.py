@@ -156,6 +156,16 @@ class WorkflowTests(TestCase):
                 acquire_inputs(self.sources["livejournal_snap_directed"], Path("unused"))
             curl.assert_not_called()
 
+    def test_b1_public_source_is_opt_in_and_scoped(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            raw = Path(directory)
+            with patch("seminar_eda.gate_b.acquire._download") as download:
+                acquire_inputs(self.sources["livejournal_snap_undirected"], raw, gate_b1=True)
+                download.assert_called_once()
+                self.assertEqual(download.call_args.args[1].name, "com-lj.ungraph.txt.gz")
+                with self.assertRaises(SourceBlockedError):
+                    acquire_inputs(self.sources["livejournal_snap_directed"], raw, gate_b1=True)
+
     def test_download_failure_leaves_no_raw_and_report_is_failed(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

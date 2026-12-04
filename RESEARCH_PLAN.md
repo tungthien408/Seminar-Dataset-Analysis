@@ -2,6 +2,11 @@
 
 **Trạng thái:** v1.0 — đã thống nhất phạm vi, ưu tiên nguồn và môi trường; chưa chạy khảo sát, chưa chọn dataset chính.
 
+## Phân kỳ Gate B
+
+- **Gate B1 · Dataset Acquisition** — Lấy bốn archive đã chọn cho SNAP LiveJournal vô hướng, NewSP NetFlow và LDBC SNB Interactive v1 SF0.1. Tái sử dụng raw hợp lệ, đối chiếu toàn vẹn/checksum và lưu manifest. Các bản được nhà cung cấp công khai cho nghiên cứu có thể lấy theo phạm vi đã duyệt, kèm ghi nhận điều khoản đã tìm thấy hoặc chưa tìm thấy. Tôn trọng giới hạn truy cập đã công bố.
+- **Gate B2 · Dataset Validation** — Kiểm schema, chất lượng, thống kê sơ bộ và replay sau khi được duyệt riêng. Các kiểm tra cấu trúc/CRC của lớp archive thuộc B1. B1 giữ nguyên cả hai gói SNB và ghi lại chênh lệch `num_events` từ lần audit trước. Cần đối chiếu ý nghĩa các số trong B2.
+
 ## 1. Mục tiêu và phạm vi
 
 Khảo sát LiveJournal, LDBC SNB và NetFlow nhằm chọn dữ liệu cho thực nghiệm E1 (RapidFlow + Framework) và E2 (RapidFlow-APX). Phân biệt EDA với benchmark: giai đoạn này xác minh nguồn, mô tả cấu trúc và cập nhật, đánh giá phương pháp lấy mẫu, tính khả thi và khả năng sinh workload; chưa kết luận thuật toán nào nhanh hơn.

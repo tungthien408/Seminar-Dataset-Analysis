@@ -1,0 +1,100 @@
+{
+  "archives": [
+    {
+      "acquired_at_utc": "2026-12-04T11:54:25.140502+00:00",
+      "archive_checks": [
+        "gzip_crc_and_size"
+      ],
+      "bytes": 124262769,
+      "checksum_evidence": "SHA-256 toàn archive đo tại Gate B1 để tái tạo. Không có SHA-256 của nhà cung cấp trong tài liệu đã kiểm.",
+      "expected_sha256": "e0e8996341b963ecbe0a572c71446c03fd6e93a6c521578eaae7566c68ff608e",
+      "filename": "com-lj.ungraph.txt.gz",
+      "license": null,
+      "path_under_data_root": "raw/livejournal_snap_undirected/com-lj.ungraph.txt.gz",
+      "role": "edge_list",
+      "sha256": "e0e8996341b963ecbe0a572c71446c03fd6e93a6c521578eaae7566c68ff608e",
+      "source_id": "livejournal_snap_undirected",
+      "source_url": "https://snap.stanford.edu/data/bigdata/communities/com-lj.ungraph.txt.gz",
+      "status": "verified",
+      "terms_status": "public_research_release_separate_license_unlocated",
+      "terms_url": null,
+      "transfer": "existing",
+      "version": null
+    },
+    {
+      "acquired_at_utc": "2026-12-04T10:33:29.652244+00:00",
+      "archive_checks": [
+        "zstd_stream",
+        "tar_directory"
+      ],
+      "bytes": 19106507,
+      "checksum_evidence": "GET R2 200; khớp bytes và MD5 SURF/CWI; SHA-256 toàn tệp đo tại Gate B",
+      "expected_sha256": "61dea06f162cda1624edfe55f458ee7f13f532847318d65596fcd7282fc3aff8",
+      "filename": "social_network-sf0.1-CsvBasic-StringDateFormatter.tar.zst",
+      "license": "LDBC Dataset license (2022-03-15); GDC Trademark and Fair Use Policy",
+      "path_under_data_root": "raw/snb_interactive_v1/social_network-sf0.1-CsvBasic-StringDateFormatter.tar.zst",
+      "provider_md5": "0d4274684476aa29e1f323045cb9e9f1",
+      "provider_metadata_url": "https://repository.surf.nl/api/records/emrpz-a2x43/files/social_network-sf0.1-CsvBasic-StringDateFormatter.tar.zst",
+      "role": "initial_graph",
+      "sha256": "61dea06f162cda1624edfe55f458ee7f13f532847318d65596fcd7282fc3aff8",
+      "source_id": "snb_interactive_v1",
+      "source_url": "https://datasets.ldbcouncil.org/snb-interactive-v1/social_network-sf0.1-CsvBasic-StringDateFormatter.tar.zst",
+      "status": "verified",
+      "terms_status": "documented",
+      "terms_url": "https://ldbcouncil.org/licensing/ldbc-data-set-license.txt",
+      "transfer": "existing",
+      "version": "SNB Interactive v1; Datagen 1.0.0 (SURF/CWI match for the two SF0.1 archives)"
+    },
+    {
+      "acquired_at_utc": "2026-12-04T10:33:30.322258+00:00",
+      "archive_checks": [
+        "zstd_stream",
+        "tar_directory"
+      ],
+      "bytes": 6261392,
+      "checksum_evidence": "GET R2 200; khớp bytes và MD5 SURF/CWI; SHA-256 toàn tệp đo tại Gate B",
+      "expected_sha256": "6b2f00952a40119685e5428f798d823a096b577bcbb1b852c2b6f202b7521432",
+      "filename": "social_network-sf0.1-numpart-1.tar.zst",
+      "license": "LDBC Dataset license (2022-03-15); GDC Trademark and Fair Use Policy",
+      "path_under_data_root": "raw/snb_interactive_v1/social_network-sf0.1-numpart-1.tar.zst",
+      "provider_md5": "350d55392ae4b40fcf285dd81928c237",
+      "provider_metadata_url": "https://repository.surf.nl/api/records/emrpz-a2x43/files/social_network-sf0.1-numpart-1.tar.zst",
+      "role": "update_stream",
+      "sha256": "6b2f00952a40119685e5428f798d823a096b577bcbb1b852c2b6f202b7521432",
+      "source_id": "snb_interactive_v1",
+      "source_url": "https://datasets.ldbcouncil.org/snb-interactive-v1-updates/social_network-sf0.1-numpart-1.tar.zst",
+      "status": "verified",
+      "terms_status": "documented",
+      "terms_url": "https://ldbcouncil.org/licensing/ldbc-data-set-license.txt",
+      "transfer": "existing",
+      "version": "SNB Interactive v1; Datagen 1.0.0 (SURF/CWI match for the two SF0.1 archives)"
+    },
+    {
+      "acquired_at_utc": "2026-12-04T11:50:56.860293+00:00",
+      "archive_checks": [
+        "zip_crc_all_members",
+        "sha256:netflow/data_graph/Ndata.graph",
+        "sha256:netflow/data_graph/Ninsertion.graph"
+      ],
+      "bytes": 41559499,
+      "checksum_evidence": "Kích thước từ Git tree và HEAD; SHA-256 do nhóm báo cáo",
+      "expected_sha256": "19460c5a69723ba108c484de26da79a616edff915f76de3f6bca7f6a12f4e66a",
+      "filename": "netflow.zip",
+      "license": null,
+      "path_under_data_root": "raw/netflow_newsp/netflow.zip",
+      "role": "archive",
+      "sha256": "19460c5a69723ba108c484de26da79a616edff915f76de3f6bca7f6a12f4e66a",
+      "source_id": "netflow_newsp",
+      "source_url": "https://raw.githubusercontent.com/hnuGraph/NewSP/c5c6eb05ce5059be0fa803d7a29d57cc26060a25/netflow.zip",
+      "status": "verified",
+      "terms_status": "public_research_release_separate_license_unlocated",
+      "terms_url": null,
+      "transfer": "existing",
+      "version": "ICDE 2024, c5c6eb05ce5059be0fa803d7a29d57cc26060a25"
+    }
+  ],
+  "gate": "B1",
+  "registry_sha256": "ff04b19e73d8d33a5ac6df86a0a4d4b66828a39b90dcd90b93354e373d016183",
+  "status": "complete",
+  "verified_at_utc": "2026-12-04T11:54:37.248731+00:00"
+}

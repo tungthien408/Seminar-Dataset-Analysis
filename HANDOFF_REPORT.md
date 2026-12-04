@@ -1,6 +1,12 @@
 # Bàn giao — Seminar-Dataset-Analysis
 
-## Gate B · Dataset Acquisition & Validation
+## Gate B1 · Dataset Acquisition
+
+Đã tải SNAP LiveJournal vô hướng và NetFlow NewSP, tái sử dụng hai archive SNB SF0.1. Bốn archive có mặt trong `data/raw/` và đã kiểm tra tính toàn vẹn. Ghi nhận hash, nguồn, phiên bản nếu có và timestamp trong [manifest](configs/dataset_acquisition_manifest.json). [Báo cáo Gate B1 và hướng dẫn đưa raw lên Drive](DATASET_ACQUISITION_REPORT.md).
+
+Phạm vi B1 được duyệt riêng cho bốn archive. Các kiểm tra chất lượng và blocker dưới đây là hồ sơ từ phiên Gate B trước khi tách giai đoạn. Gate B2 chưa được khởi động theo phạm vi mới.
+
+## Hồ sơ Gate B trước khi tách giai đoạn
 
 **Ngày 04/12/2026.** Đã hoàn thành bộ triển khai và chạy smoke test local. Kiểm tra dữ liệu thật thành công cho **SNB Interactive v1 SF0.1**. LiveJournal và NetFlow có báo cáo blocker. Chưa thực thi Gate B trên Colab.
 

@@ -23,3 +23,7 @@ Các mục cần phê duyệt ở Gate B gồm bản phân phối được phép
 | So sánh metadata stream riêng | Hai member update của snapshot trùng hash với gói stream. Khai báo `num_events` và số dòng vật lý được ghi riêng, chờ review nguyên nhân chênh lệch |
 | Tiếp tục sau phiên Colab bằng cache raw đã kiểm | Cần kiểm SHA-256 trước mỗi lượt. Mỗi lượt ghi run ID mới, manifest và kết quả cũ giữ nguyên. Không khôi phục trạng thái parser đang đọc dở |
 | Bảo toàn notebook Gate A+ | Hai commit Colab lưu output vào 00. Giữ nguyên 00 ở HEAD làm bằng chứng, dùng bản source tại commit `fd13eb8` để tái tạo Gate A+. Gate B chỉ lint và thực thi source 01–03 theo phạm vi riêng |
+
+## Tách Gate B thành B1 và B2
+
+Người dùng duyệt Gate B1 cho đúng bốn tệp có tên trong registry và đánh dấu `b1_acquisition`. Việc chưa tìm thấy giấy phép riêng không tự động chặn GET với hai bản SNAP vô hướng và NewSP công bố công khai trong phạm vi nghiên cứu đã duyệt. Giữ trạng thái điều khoản tường minh, ghi nguồn và kiểm tra hạn chế được công bố. Phạm vi này áp dụng cho CLI thu thập B1. Driver validation và điều kiện đọc dữ liệu của B2 chờ phê duyệt riêng.

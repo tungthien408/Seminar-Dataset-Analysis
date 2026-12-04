@@ -62,8 +62,8 @@
           "url": "https://snap.stanford.edu/data/bigdata/communities/com-lj.ungraph.txt.gz",
           "compressed_bytes": 124262769,
           "expanded_bytes": null,
-          "sha256": null,
-          "file_evidence": "HEAD Content-Length; GET range 0–1023 xác minh header, không xác minh toàn tệp",
+          "sha256": "e0e8996341b963ecbe0a572c71446c03fd6e93a6c521578eaae7566c68ff608e",
+          "file_evidence": "SHA-256 toàn archive đo tại Gate B1 để tái tạo. Không có SHA-256 của nhà cung cấp trong tài liệu đã kiểm.",
           "http_head_status": 200
         }
       ],
@@ -84,7 +84,9 @@
         "terms_url": null,
         "blocker": "Chưa tìm được điều khoản riêng cho tệp SNAP này. Chỉ đọc bản được cấp quyền kèm tham chiếu quyền sử dụng.",
         "row_limit": 50000,
-        "access_status": "rights_unresolved"
+        "access_status": "rights_unresolved",
+        "b1_acquisition": true,
+        "b1_terms_status": "public_research_release_separate_license_unlocated"
       }
     },
     {
@@ -270,7 +272,9 @@
         "terms_scope": "Phân tích nghiên cứu có ghi nguồn. Chính sách GDC áp dụng khi trình bày kết quả.",
         "edition_evidence": "Hai file SF0.1 R2 khớp kích thước và MD5 của từng file trên API SURF/CWI Datagen v1.0.0. SHA-256 đo tại Gate B dùng để khóa bản sao.",
         "row_limit": 2000,
-        "access_status": "get_verified"
+        "access_status": "get_verified",
+        "b1_acquisition": true,
+        "b1_terms_status": "documented"
       }
     },
     {
@@ -439,7 +443,9 @@
           "Ndata.graph": "bfedd2cab6d2c460141da945e77b0be39ae24c74d9a28b9394a38ee35b652fc6",
           "Ninsertion.graph": "e45f2d908eaed5098653d4635076bef0152438014ad6e3aa03df522cef85ab05"
         },
-        "access_status": "rights_unresolved"
+        "access_status": "rights_unresolved",
+        "b1_acquisition": true,
+        "b1_terms_status": "public_research_release_separate_license_unlocated"
       }
     }
   ]

@@ -1,4 +1,6 @@
-# Gate B trên Colab CPU
+# Gate B2 trên Colab CPU
+
+**Dự thảo Gate B2, chờ phê duyệt.** Để tải archive và đưa raw lên Drive trong phạm vi Gate B1, dùng [báo cáo thu thập](DATASET_ACQUISITION_REPORT.md).
 
 Quy trình lấy archive SNB SF0.1 đã xác minh điều khoản, kiểm tra theo luồng, rồi xuất metadata và checkpoint riêng cho từng nguồn. LiveJournal và NetFlow giữ blocker nếu chưa có bản dữ liệu được cấp quyền. Bước này dừng trước chuẩn hóa, sampling và benchmark. Chọn **Python 3.13 · accelerator None/CPU** nếu runtime đó còn khả dụng. Luôn ghi phiên bản thực tế. [Runtime versions](https://research.google.com/colaboratory/runtime-version-faq.html)
 
