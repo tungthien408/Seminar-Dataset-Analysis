@@ -38,3 +38,19 @@
 - **SNB** lưu inventory, section static/dynamic, tên bảng, cột, vai trò thực thể/quan hệ/thuộc tính theo header và quy mô kiểm trên mỗi bảng. `empty_field_rows` đếm dòng có ít nhất một trường rỗng. Đây là quan sát, chưa áp dụng quy tắc nullable. Update kiểm ba cột đầu và payload có mặt, thống kê opcode và số lần mốc sự kiện giảm trong đoạn đã kiểm. `total_physical_rows` là số dòng vật lý đo toàn member khi tính SHA-256. `declared_events` từ `updateStream.properties` có thể khác số dòng vật lý. Hash member dùng đối chiếu bản sao trong snapshot.
 - **NewSP** lưu inventory theo G0/S/Q và phần khác, QC tiền tố G0/Q, kiểm syntax toàn G0 và mô phỏng replay theo thứ tự từng S. Label ratios chưa là báo cáo benchmark. Replay dừng ở record đầu tiên không thể áp dụng, kể cả vertex update chưa có hợp đồng replay. Hash trạng thái dùng khóa `u<TAB>v<TAB>label_or_absent<LF>` sắp theo đầu cuối cho các cặp được prefix của stream chạm tới.
 - **Hình SNB** gồm SVG, PNG và metadata liên kết SHA-256 của `summary.csv`. Đếm mã thao tác trên phần đã kiểm, không ngoại suy và không cộng các bản stream sao chép. Cả run có thể được kiểm bằng `--verify` hoặc sao chép metadata đã kiểm bằng `--publish`.
+
+## Gate C
+
+| Tệp hoặc trường | Đơn vị / ý nghĩa |
+| --- | --- |
+| `datasets/*/C2.json` | `vertex_records` và `edge_records` là record. `endpoint_or_declared_vertices` đếm unique ID xuất hiện hoặc khai báo. `unique_endpoint_pairs` bỏ lặp theo khóa hướng của phạm vi chỉ số. `self_loop_records` đếm từng record |
+| `degree` | In/out cho ordered endpoint scope, incidence hai đầu cho vô hướng. Loop vô hướng đóng góp hai incidences. Percentiles nearest-rank, median là trung vị bình thường, top 10 theo degree giảm và ID tăng khi bằng nhau |
+| `density_unique_nonloop_pairs` | Tỷ lệ cặp không loop quan sát trên n(n−1) có hướng hoặc n(n−1)/2 vô hướng. SNB dùng nhiều miền quan hệ và để null |
+| SNB C2 | ID nguồn 64-bit theo loại thực thể. Count theo relation table, `unresolved_endpoint_records` ghi riêng số dòng thiếu endpoint G₀. Bậc in/out theo vị trí header, không xác nhận phép chiếu directed/undirected. `source_record_unique_typed_relations` tính unique với đầy đủ loại endpoint và bảng quan hệ |
+| SNB C3 | `event_ms_*` và `dependency_ms_*` là hai thời điểm do Datagen ghi, millisecond. `declared_minus_physical` là phép trừ hai phép đếm độc lập. Ops là thao tác giao dịch, `proposed_edge_counts_per_operation` là đề xuất graph dựa trên payload đã kiểm schema, không có projection output |
+| NetFlow C3 | S độc lập, số thứ tự dòng bắt đầu 1. `tracked_final_state_sha256` hash trạng thái các cặp có cập nhật đã kiểm; `edge_count_trajectory` là suy ra từ count G₀ và delta thực sự replay qua watermark. Tỷ lệ insert/delete có mẫu số `e/-e` |
+| NetFlow C4 | `query_id` theo đường dẫn member, `invalid_syntax_lines` theo dòng gốc. Cycle rank m−n+c, min-cut `edge_connectivity`, `e2_structural_k_max` = λ−1 cho Q hợp lệ. Cây liên thông acyclic; cyclic thưa khi 2m/n ≤3, dày khi >3. Legacy giữ header và có trạng thái unsupported |
+| `compatibility/query_label_feasibility.csv` | Tần suất chữ ký hai nhãn đỉnh và nhãn cạnh phù hợp. Scope k=0; đây là điều kiện lọc cần, không đo nghiệm. Nhãn ngoài G₀ giữ nguyên trong inventory |
+| `dataset_comparison/scores.json` | Điểm thành phần 0–5 hoặc null. Khoảng weighted score trên 100, độ phủ trọng số %, điều kiện bắt buộc, confidence và sensitivity |
+| `checkpoints/*.json` | Trạng thái thực thi, chất lượng dữ liệu, reason, input/source/config/lock/dependency/output SHA-256, elapsed seconds và process peak RSS bytes. Peak RSS của case RapidFlow ghi KiB riêng |
+| `figures/*.csv` | Giá trị dùng để vẽ, trong các cột có đơn vị hoặc tỷ lệ. Metadata ghi checksum bảng, run fingerprint và phạm vi |

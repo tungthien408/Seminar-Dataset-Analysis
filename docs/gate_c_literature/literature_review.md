@@ -1,0 +1,14 @@
+# Gate C · Literature Review
+
+## Thiết kế có thể tái sử dụng
+
+- **RapidFlow.** Sun, Sun, He và Luo, PVLDB 2022, khảo sát exact CSM. LiveJournal có khoảng 4,9 triệu đỉnh, 42,9 triệu cạnh, 30 nhãn đỉnh và một nhãn cạnh. Paper mô tả lấy cạnh ngẫu nhiên và gán nhãn đỉnh ngẫu nhiên cho nguồn tĩnh. Có thể tái sử dụng phân tầng Q theo kích thước và bậc trung bình, báo cáo timeout và phép lọc theo chữ ký nhãn. Dùng cùng định nghĩa mẫu số khi so tỷ lệ cập nhật. [§6.1 và Table 3](https://shixuansun.github.io/files/VLDB2022_RapidFlow_Report.pdf#page=9).
+- **NewSP.** Li và cộng sự, ICDE 2024, lấy 10.000 cạnh cuối từ NetFlow/LSBench làm insertion stream. Tác giả lấy 90 Q mỗi mức 6–16 cạnh bằng random walk trong thiết lập §VII-A. NetFlow ở Table IV có 7 loại nhãn cạnh. ZIP được khóa riêng để đếm lại và giải quyết ngoại lệ về nhãn/corpus. Sáu S trong ZIP được kiểm độc lập. [Full text do tác giả đăng, §VII-A và Table IV](https://www.researchgate.net/publication/380938741_NewSP_A_New_Search_Process_for_Continuous_Subgraph_Matching_over_Dynamic_Graphs), [artifact NewSP](https://github.com/hnuGraph/NewSP/tree/c5c6eb05ce5059be0fa803d7a29d57cc26060a25).
+- **SymBi.** Min và cộng sự, PVLDB 2021, dùng NetFlow và LSBench, đo quy mô theo triple. Tác giả sinh Q bằng random walk trên schema graph và loại Q không phát sinh nghiệm. Gate C giữ các Q zero-event để ghi tải thực tế; cách định nghĩa deletion rate khác với tỷ lệ deletion trên tất cả record trong ZIP NewSP. [§6 và Table 2](https://vldb.org/pvldb/vol14/p1298-han.pdf#page=9).
+- **In-Depth Study.** Sun và cộng sự quan sát exact CSM và công bố cùng đường artifact tác giả. Có thể tham khảo cách tách 90/10 và taxonomy Q. LSBench là Linked Stream Benchmark; dataset trong Gate C là LDBC SNB Interactive v1 SF0.1, với graph dị thể và giao dịch sinh bởi Datagen riêng. [§5 và Table 2](https://arxiv.org/html/2203.06913#S5), [LDBC SNB documentation](https://ldbcouncil.org/ldbc_snb_docs/).
+
+## Metadata SNB
+
+Tag Datagen **v1.0.0** phù hợp bằng chứng SURF và các archive Gate B. `beginEvent` tăng counter ở lúc chuẩn bị thao tác. `writeKeyValue` chỉ ghi khi thời điểm event nằm trong mốc kết thúc. `LdbcDatagen` sort riêng hai nhóm và cộng counter từ metadata các reducer. Đây là cơ chế có thể tạo chênh lệch dương một cách hợp lệ. Muốn xác nhận chính xác số record bị lọc trong bản đóng gói phải có counter trước/sau theo reducer hoặc tái tạo đúng bộ tham số, input và execution. [Serializer](https://github.com/ldbc/ldbc_snb_datagen_hadoop/blob/v1.0.0/src/main/java/ldbc/snb/datagen/serializer/UpdateEventSerializer.java#L99-L143), [Aggregation](https://github.com/ldbc/ldbc_snb_datagen_hadoop/blob/v1.0.0/src/main/java/ldbc/snb/datagen/LdbcDatagen.java#L153-L222).
+
+Nguồn paper mô tả exact CSM có thể hướng dẫn thiết kế benchmark. Với E1/E2, mỗi phép so sánh còn cần cùng G₀/S/Q, giá trị k, quy tắc mapping và cùng định nghĩa output event. Danh mục claim, bảng so sánh và hồ sơ truy tìm artifact đi kèm thư mục này.

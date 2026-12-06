@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "timeout_seconds": 900,
+  "ram_limit_mib": 4096,
+  "disk_reserve_mib": 512,
+  "max_graph_edges": 36000000,
+  "max_graph_vertices": 5000000,
+  "max_updates_per_file": 100000,
+  "max_query_vertices": 128,
+  "graph_prefix_lines": null,
+  "copy_raw_to_work": true,
+  "pilot_query_limit": 3,
+  "pilot_update_prefix": 100
+}

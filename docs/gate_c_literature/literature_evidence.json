@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "checked_local_date": "2026-12-06",
+  "studies": [
+    {
+      "id": "rapidflow",
+      "title": "RapidFlow: An Efficient Approach to Continuous Subgraph Matching",
+      "authors": "Shixuan Sun; Xibo Sun; Bingsheng He; Qiong Luo",
+      "year": 2022,
+      "venue": "PVLDB 15(11), 2415–2427",
+      "doi": "10.14778/3551793.3551803",
+      "source": "https://shixuansun.github.io/files/VLDB2022_RapidFlow_Report.pdf",
+      "summary": "Exact CSM trên Amazon, LiveJournal, NetFlow, LSBench; strata Q theo cấu trúc"
+    },
+    {
+      "id": "newsp",
+      "title": "NewSP: A New Search Process for Continuous Subgraph Matching over Dynamic Graphs",
+      "authors": "Ziming Li; Youhuan Li; Xinhuan Chen; Lei Zou; Yang Li; Xiaofeng Yang; Hongbo Jiang",
+      "year": 2024,
+      "venue": "IEEE ICDE, 3324–3337",
+      "doi": "10.1109/ICDE60146.2024.00257",
+      "source": "https://www.researchgate.net/publication/380938741_NewSP_A_New_Search_Process_for_Continuous_Subgraph_Matching",
+      "summary": "Exact CSM; bản tác giả mô tả Q theo số cạnh và stream 10.000 cạnh"
+    },
+    {
+      "id": "symbi",
+      "title": "Symmetric Continuous Subgraph Matching with Bidirectional Dynamic Programming",
+      "authors": "Seunghwan Min; Sung Gwan Park; Kunsoo Park; Dora Giammarresi; Giuseppe F. Italiano; Wook-Shin Han",
+      "year": 2021,
+      "venue": "PVLDB 14(8), 1298–1310",
+      "doi": "10.14778/3457390.3457395",
+      "source": "https://vldb.org/pvldb/vol14/p1298-han.pdf",
+      "summary": "Exact CSM trên NetFlow và LSBench; ngẫu nhiên trên schema graph"
+    },
+    {
+      "id": "depth",
+      "title": "An In-Depth Study of Continuous Subgraph Matching (Complete Version)",
+      "authors": "Xibo Sun; Shixuan Sun; Qiong Luo; Bingsheng He",
+      "year": 2022,
+      "venue": "PVLDB 15(7), 1403–1416",
+      "doi": "10.14778/3523210.3523218",
+      "source": "https://arxiv.org/html/2203.06913",
+      "summary": "Exact CSM, artifact chung, 90/10 cho các graph động và sampling cạnh cho graph tĩnh"
+    }
+  ],
+  "claims": [
+    {
+      "id": "rf.problem",
+      "study": "rapidflow",
+      "source": "https://shixuansun.github.io/files/VLDB2022_RapidFlow_Report.pdf",
+      "location": "§2.1",
+      "status": "VERIFIED",
+      "value": "Exact CSM, khớp đơn ánh có nhãn, cập nhật cạnh",
+      "scope": "Paper",
+      "confidence": "direct evidence for stated scope"
+    },
+    {
+      "id": "rf.datasets",
+      "study": "rapidflow",
+      "source": "https://shixuansun.github.io/files/VLDB2022_RapidFlow_Report.pdf",
+      "location": "§6.1, Table 3",
+      "status": "VERIFIED",
+      "value": {
+        "Amazon": [
+          400000,
+          2400000,
+          6,
+          1
+        ],
+        "LiveJournal": [
+          4900000,
+          42900000,
+          30,
+          1
+        ],
+        "NetFlow": [
+          3100000,
+          2900000,
+          1,
+          7
+        ],
+        "LSBench": [
+          5200000,
+          20300000,
+          1,
+          44
+        ]
+      },
+      "scope": "Cột [V xấp xỉ, E xấp xỉ, số nhãn V, số nhãn E] theo paper",
+      "confidence": "direct evidence for stated scope"
+    },
+    {
+      "id": "rf.stream",
+      "study": "rapidflow",
+      "source": "https://shixuansun.github.io/files/VLDB2022_RapidFlow_Report.pdf",
+      "location": "§6.1 Data Graphs",
+      "status": "VERIFIED",
+      "value": "Random sampling cạnh và gán ngẫu nhiên nhãn đỉnh cho LiveJournal/Amazon. Tỷ lệ insert/delete dùng số cạnh dataset làm mẫu số, mức 10%; báo cáo chủ yếu insertion",
+      "scope": "Paper, không có bytes/seed",
+      "confidence": "direct evidence for stated scope"
+    },
+    {
+      "id": "rf.q",
+      "study": "rapidflow",
+      "source": "https://shixuansun.github.io/files/VLDB2022_RapidFlow_Report.pdf",
+      "location": "§6.1 Query Graphs",
+      "status": "VERIFIED",
+      "value": "Subgraph liên thông ngẫu nhiên, cây/cyclic thưa (bậc TB ≤3)/cyclic dày (>3). 4,6,8,10,12 đỉnh; 100 Q mỗi type/size; mặc định 6 đỉnh",
+      "scope": "Paper",
+      "confidence": "direct evidence for stated scope"
+    },
+    {
+      "id": "rf.metrics",
+      "study": "rapidflow",
+      "source": "https://shixuansun.github.io/files/VLDB2022_RapidFlow_Report.pdf",
+      "location": "§6.1 Metrics, §6.2–6.4",
+      "status": "VERIFIED",
+      "value": "TurboFlux và SymBi; online query time trừ graph mutation, timeout 1 giờ, unsolved, candidate/partial-result counts, response time theo cập nhật có chữ ký nhãn",
+      "scope": "Paper",
+      "confidence": "direct evidence for stated scope"
+    },
+    {
+      "id": "rf.release",
+      "study": "rapidflow",
+      "source": "https://github.com/RapidsAtHKUST/ContinuousSubgraphMatching/tree/6118049cca9b10046aed5ddd045e207c71dc53a9#datasets-and-querysets",
+      "location": "Datasets and Querysets",
+      "status": "PARTIALLY_VERIFIED",
+      "value": "Liên kết công bố HKUST; danh mục, license dữ liệu và checksums chưa có",
+      "scope": "Artifact; Gate B GET 404, Gate C public browser không mở được",
+      "confidence": "unresolved outside stated scope"
+    },
+    {
+      "id": "new.datasets",
+      "study": "newsp",
+      "source": "https://www.researchgate.net/publication/380938741_NewSP_A_New_Search_Process_for_Continuous_Subgraph_Matching",
+      "location": "§VII-A, Table IV",
+      "status": "VERIFIED",
+      "value": {
+        "Amazon": [
+          403394,
+          2433408,
+          6,
+          1
+        ],
+        "LiveJournal": [
+          4847571,
+          42841237,
+          30,
+          1
+        ],
+        "LSBench": [
+          5210099,
+          20270676,
+          1,
+          44
+        ],
+        "NetFlow": [
+          3114895,
+          2849732,
+          1,
+          7
+        ],
+        "UK-2007": [
+          105896555,
+          3301876564,
+          20,
+          20
+        ]
+      },
+      "scope": "Cột [V, E, số nhãn V, số nhãn E] theo bản paper tác giả",
+      "confidence": "direct evidence for stated scope"
+    },
+    {
+      "id": "new.problem",
+      "study": "newsp",
+      "source": "https://www.researchgate.net/publication/380938741_NewSP_A_New_Search_Process_for_Continuous_Subgraph_Matching",
+      "location": "§II, Definitions 3–4",
+      "status": "VERIFIED",
+      "value": "Exact CSM, ánh xạ bảo toàn nhãn. Báo nghiệm xuất hiện/hết hiệu lực theo từng cập nhật nguồn.",
+      "scope": "Paper",
+      "confidence": "direct evidence for stated scope"
+    },
+    {
+      "id": "new.stream",
+      "study": "newsp",
+      "source": "https://www.researchgate.net/publication/380938741_NewSP_A_New_Search_Process_for_Continuous_Subgraph_Matching",
+      "location": "§VII-A.1",
+      "status": "VERIFIED",
+      "value": "10.000 cạnh cuối NetFlow/LSBench làm insertion stream. Amazon/LiveJournal/UK-2007 lấy ngẫu nhiên 10.000 cạnh",
+      "scope": "Paper",
+      "confidence": "direct evidence for stated scope"
+    },
+    {
+      "id": "new.deletion",
+      "study": "newsp",
+      "source": "https://www.researchgate.net/publication/380938741_NewSP_A_New_Search_Process_for_Continuous_Subgraph_Matching",
+      "location": "§VII-A/B",
+      "status": "NOT_REPORTED",
+      "value": "Chưa xác minh quy tắc chọn hay pha trộn deletion ứng với từng file ZIP",
+      "scope": "Tỷ lệ theo từng file đo ở C3; không suy từ paper",
+      "confidence": "unresolved outside stated scope"
+    },
+    {
+      "id": "new.q",
+      "study": "newsp",
+      "source": "https://www.researchgate.net/publication/380938741_NewSP_A_New_Search_Process_for_Continuous_Subgraph_Matching",
+      "location": "§VII-A.2",
+      "status": "VERIFIED",
+      "value": "Random walks trên data graph; 90 Q ở mỗi mức 6,8,10,12,14,16 cạnh trong thiết lập mô tả",
+      "scope": "Paper; không giải nghĩa tên thư mục ZIP hoặc đồng nhất toàn bộ corpus",
+      "confidence": "direct evidence for stated scope"
+    },
+    {
+      "id": "new.metrics",
+      "study": "newsp",
+      "source": "https://www.researchgate.net/publication/380938741_NewSP_A_New_Search_Process_for_Continuous_Subgraph_Matching",
+      "location": "§VII-A.2–3, VII-B, Figures 5–7",
+      "status": "VERIFIED",
+      "value": "CaLiG, RapidFlow, GraphFlow, TurboFlux, SymBi; thời gian insertion/deletion và bộ nhớ",
+      "scope": "Paper",
+      "confidence": "direct evidence for stated scope"
+    },
+    {
+      "id": "new.zip",
+      "study": "newsp",
+      "source": "https://github.com/hnuGraph/NewSP/tree/c5c6eb05ce5059be0fa803d7a29d57cc26060a25",
+      "location": "Tree netflow.zip, README Input File Format",
+      "status": "VERIFIED",
+      "value": "Graph và Q khai báo đỉnh/cạnh có nhãn, max một cạnh mỗi cặp; stream syntactic v/-v/e/-e",
+      "scope": "Artifact ZIP commit c5c6eb0; paper báo cáo 7 nhãn cạnh, phải đối chiếu raw",
+      "confidence": "direct evidence for stated scope"
+    },
+    {
+      "id": "sym.problem",
+      "study": "symbi",
+      "source": "https://vldb.org/pvldb/vol14/p1298-han.pdf",
+      "location": "Abstract, §2.1, Algorithm 1",
+      "status": "VERIFIED",
+      "value": "Exact CSM: positive delta cho chèn và negative delta cho xóa",
+      "scope": "Paper",
+      "confidence": "direct evidence for stated scope"
+    },
+    {
+      "id": "sym.data",
+      "study": "symbi",
+      "source": "https://vldb.org/pvldb/vol14/p1298-han.pdf",
+      "location": "§6, Datasets, Table 2",
+      "status": "VERIFIED",
+      "value": "NetFlow CAIDA 18.520.759 triples; LSBench mặc định 23.317.563 triples, 0,1 triệu user. Chia 90% G0/10% stream",
+      "scope": "Đơn vị triples; số nhãn chưa xác minh cho đúng phiên bản",
+      "confidence": "direct evidence for stated scope"
+    },
+    {
+      "id": "sym.stream",
+      "study": "symbi",
+      "source": "https://vldb.org/pvldb/vol14/p1298-han.pdf",
+      "location": "§6.2, Table 2",
+      "status": "VERIFIED",
+      "value": "Insertion 2–10% của original E; deletion 0–10% trên số insertion, xóa cạnh ngẫu nhiên đang tồn tại",
+      "scope": "Mẫu số khác RapidFlow và tỷ lệ deletion/tất cả record của NewSP ZIP",
+      "confidence": "direct evidence for stated scope"
+    },
+    {
+      "id": "sym.q",
+      "study": "symbi",
+      "source": "https://vldb.org/pvldb/vol14/p1298-han.pdf",
+      "location": "§6, Queries",
+      "status": "VERIFIED",
+      "value": "Random walks trên schema graph; 100 Q mỗi nhóm data/kích thước; G10/G15/G20/G25 đếm triples; thêm T3/T6/T9/T12, G6/G9/G12; loại query không match toàn stream",
+      "scope": "Giữ query zero-event ở Gate C",
+      "confidence": "direct evidence for stated scope"
+    },
+    {
+      "id": "sym.metrics",
+      "study": "symbi",
+      "source": "https://vldb.org/pvldb/vol14/p1298-han.pdf",
+      "location": "§6, Performance Measurement",
+      "status": "VERIFIED",
+      "value": "TurboFlux, elapsed time trừ preprocessing, deadline 2h, số Q solved, peak memory trung bình",
+      "scope": "Paper",
+      "confidence": "direct evidence for stated scope"
+    },
+    {
+      "id": "depth.setup",
+      "study": "depth",
+      "source": "https://arxiv.org/html/2203.06913",
+      "location": "§5, Table 2",
+      "status": "VERIFIED",
+      "value": "Amazon/LJ/NetFlow/LSBench; RF-giống về bảng quy mô. Graph động chia 90/10 theo thứ tự; LJ gán 30 nhãn và lấy 10% cạnh ngẫu nhiên. Q 4–12 đỉnh, 100/stratum. IM, SJ, GF, IEDyn, TurboFlux, SymBi và RapidMatch; online time, unsolved, candidate count",
+      "scope": "Paper; seed và ID mapping chưa xác minh. §2.1 phân biệt isomorphism và homomorphism; paper có thử cả hai.",
+      "confidence": "direct evidence for stated scope"
+    },
+    {
+      "id": "snb.meta",
+      "study": "datagen",
+      "source": "https://github.com/ldbc/ldbc_snb_datagen_hadoop/blob/v1.0.0/src/main/java/ldbc/snb/datagen/serializer/UpdateEventSerializer.java#L99-L143",
+      "location": "beginEvent, writeKeyValue, endEvent",
+      "status": "VERIFIED",
+      "value": "Counter tăng trước điều kiện event date ≤ endDateTime khi ghi sequence file",
+      "scope": "Datagen v1.0.0; không xác nhận số bị lọc trong archive",
+      "confidence": "direct evidence for stated scope"
+    },
+    {
+      "id": "snb.aggregate",
+      "study": "datagen",
+      "source": "https://github.com/ldbc/ldbc_snb_datagen_hadoop/blob/v1.0.0/src/main/java/ldbc/snb/datagen/LdbcDatagen.java#L153-L222",
+      "location": "person/forum sort and num_events aggregation",
+      "status": "VERIFIED",
+      "value": "Hai loại stream sort riêng; cộng counter từ các tệp properties của reducer để ghi metadata tổng",
+      "scope": "Datagen v1.0.0",
+      "confidence": "direct evidence for stated scope"
+    },
+    {
+      "id": "snb.wire",
+      "study": "datagen",
+      "source": "https://github.com/ldbc/ldbc_snb_datagen_hadoop/blob/v1.0.0/src/main/java/ldbc/snb/datagen/serializer/UpdateEventSerializer.java#L184-L365",
+      "location": "export overloads",
+      "status": "VERIFIED",
+      "value": "Payload có nhánh cho ảnh, list tag, trường thời gian và reply target sentinel",
+      "scope": "Schema wire; không chứng minh toàn vẹn liên file",
+      "confidence": "direct evidence for stated scope"
+    },
+    {
+      "id": "lj.mirror",
+      "study": "artifact_search",
+      "source": "https://github.com/XiangyangGouUNSW/CSM-Experiments#data-and-data-organization",
+      "location": "Data and Data Organization; Execution",
+      "status": "PARTIALLY_VERIFIED",
+      "value": "README chỉ G0, S và Q và trỏ Zenodo record 15743819.",
+      "scope": "Public record không mở được; checksum, license, phiên bản và tương đương chưa xác minh",
+      "confidence": "unresolved outside stated scope"
+    },
+    {
+      "id": "sym.labels",
+      "study": "symbi",
+      "source": "https://vldb.org/pvldb/vol14/p1298-han.pdf#page=9",
+      "location": "§6, Datasets và Table 2",
+      "status": "NOT_REPORTED",
+      "value": null,
+      "scope": "Số nhãn chính xác cho đúng hai bản phân phối dùng ở SymBi chưa xác minh.",
+      "confidence": "unresolved outside stated scope"
+    }
+  ]
+}

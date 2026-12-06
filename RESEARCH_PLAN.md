@@ -1,6 +1,6 @@
 # Research plan — Khảo sát dữ liệu cho RapidFlow-APX
 
-**Trạng thái:** v1.0 — đã thống nhất phạm vi, ưu tiên nguồn và môi trường; chưa chạy khảo sát, chưa chọn dataset chính.
+**Trạng thái Gate C · 06/12/2026.** Đã có triển khai và smoke test local. Nghiệm thu Colab và quyết định dataset chính ở Gate D còn mở. Phần kế hoạch v1.0 dưới đây lưu phương án gốc.
 
 ## Phân kỳ Gate B
 
@@ -118,3 +118,7 @@ E1 vs E2 là đối chiếu chính khi k > 0 nếu cùng ngữ nghĩa. RapidFlow
 - Chỉ báo cáo kết quả đo thật; local fixture pass không đồng nghĩa full EDA đã chạy trên Colab. Người dùng chạy notebook Colab và chuyển log/manifest cho Codex nếu không có tích hợp runtime trực tiếp.
 
 Tham chiếu môi trường: https://research.google.com/colaboratory/faq.html
+
+## Gate C · Phạm vi được phê duyệt 06/12/2026
+
+[Gate C Plan](GATE_C_PLAN.md) thay cho cấu hình sampling dự kiến ở phạm vi thực thi Gate C. Thực thi C1–C6 qua [Master Notebook](notebooks/Gate_C_Master.ipynb), với raw B1 đã xác minh và B2 đã được nghiệm thu theo các run ID trong handoff. Giảm số Q và lấy prefix S trước khi thiết kế sample vertex. Các size và seed trong `configs/pilot.json` vẫn là đề xuất lịch sử. Chấm theo [rubric duyệt](docs/gate_c_literature/rubric.json), giữ khoảng cho evidence thiếu và dùng điều kiện bắt buộc cho benchmark. Dataset chính và chuyển semantics còn thuộc Gate D.

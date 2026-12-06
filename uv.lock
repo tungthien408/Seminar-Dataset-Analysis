@@ -975,6 +975,7 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "matplotlib" },
+    { name = "numpy" },
     { name = "zstandard" },
 ]
 
@@ -989,6 +990,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "matplotlib", specifier = "==3.10.8" },
+    { name = "numpy", specifier = "==2.5.5" },
     { name = "zstandard", specifier = "==0.25.0" },
 ]
 

@@ -1,9 +1,11 @@
 """Inspect NewSP's graph, independent update streams and query files in ZIP."""
 
 from collections import Counter
+from collections.abc import Iterable
 from hashlib import file_digest, sha256
 from itertools import islice
 from pathlib import Path, PurePosixPath
+from typing import BinaryIO
 from zipfile import ZipFile
 
 from .records import count_row, lines
@@ -31,6 +33,32 @@ def record(line: bytes, *, static: bool) -> tuple[bytes, tuple[int, ...]] | None
 
 def _edge(u: int, v: int) -> tuple[int, int]:
     return (u, v) if u <= v else (v, u)
+
+
+def _parse_query_lines(raw_lines: Iterable[bytes]) -> tuple[list, int]:
+    """Accept whitespace after the final query record, keeping physical line positions."""
+    records = []
+    pending_blanks = 0
+    for line in raw_lines:
+        if not line.strip():
+            pending_blanks += 1
+            continue
+        records.extend([None] * pending_blanks)
+        pending_blanks = 0
+        records.append(record(line, static=True))
+    return records, pending_blanks
+
+
+def query_records(stream: BinaryIO) -> tuple[list, int]:
+    return _parse_query_lines(lines(stream))
+
+
+def _bounded_query_prefix(stream: BinaryIO, limit: int) -> tuple[list, str]:
+    records, trailing = _parse_query_lines(islice(lines(stream), limit))
+    if stream.read(1):
+        records.extend([None] * trailing)
+        return records, "prefix"
+    return records, "complete_file"
 
 
 def _prefix(archive: ZipFile, member: str, limit: int, *, static: bool) -> tuple[list, str]:
@@ -247,11 +275,13 @@ def inspect(
         legacy_queries = [
             name for name in sorted(queries) if "staticCaseStudyQuery" in PurePosixPath(name).parts
         ]
-        verified_queries = {
-            name: _static_quality(*_prefix(archive, name, limit, static=True))
-            for name in selected_queries
-            if name not in legacy_queries
-        }
+        verified_queries = {}
+        for name in selected_queries:
+            if name in legacy_queries:
+                continue
+            with archive.open(name) as stream:
+                records, scope = _bounded_query_prefix(stream, limit)
+            verified_queries[name] = _static_quality(records, scope)
         vertices, initial, counts = _initial_projection(archive, named[INIT_NAME], streams)
         blocked = any(
             counts[key]

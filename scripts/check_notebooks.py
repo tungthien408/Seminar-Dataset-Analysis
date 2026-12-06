@@ -27,8 +27,9 @@ def main() -> None:
     action.add_argument("--execute-audit", action="store_true")
     action.add_argument("--gate-b", action="store_true", help="Validate source notebooks 01–03")
     action.add_argument("--execute-gate-b", action="store_true")
+    action.add_argument("--gate-c", action="store_true", help="Validate Gate C Master source")
     args = parser.parse_args()
-    paths = sorted((ROOT / "notebooks").glob("*.ipynb"))
+    paths = sorted(path for path in (ROOT / "notebooks").glob("*.ipynb") if path.name[0].isdigit())
     if args.gate_b or args.execute_gate_b:
         paths = [path for path in paths if path.name[:2] in {"01", "02", "03"}]
         expected = ["01", "02", "03"]
@@ -36,6 +37,11 @@ def main() -> None:
         expected = [f"{index:02}" for index in range(6)]
     if [path.name[:2] for path in paths] != expected:
         raise ValueError(f"Expected notebooks numbered {', '.join(expected)}")
+    master = ROOT / "notebooks/Gate_C_Master.ipynb"
+    if args.gate_c:
+        paths = [master]
+    elif not (args.gate_b or args.execute_gate_b or args.execute_audit) and master.exists():
+        paths.append(master)
     for path in paths:
         notebook = nbformat.read(path, as_version=4)
         nbformat.validate(notebook)

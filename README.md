@@ -1,6 +1,6 @@
 # Seminar-Dataset-Analysis
 
-Dự án EDA đồ thị phục vụ nghiên cứu Approximate Continuous Subgraph Matching với RapidFlow + Framework và RapidFlow-APX. Gate A và Gate A+ đã được nghiệm thu. Workspace đang ở **Gate B1**, thu thập và xác minh tính toàn vẹn archive. Audit bao phủ LiveJournal, LDBC SNB Interactive và NetFlow ở cấp nguồn, provenance và hợp đồng đầu vào.
+Dự án EDA đồ thị phục vụ nghiên cứu Approximate Continuous Subgraph Matching với RapidFlow + Framework và RapidFlow-APX. Gate A, A+, B1 và B2 đã được nghiệm thu trong phạm vi tương ứng. **Gate C** có runner C1–C6 và đang chờ lần chạy nghiệm thu trên Colab CPU. Ba nguồn khảo sát là LiveJournal, LDBC SNB Interactive và NetFlow.
 
 - [Báo cáo tải và hướng dẫn đưa raw lên Drive](DATASET_ACQUISITION_REPORT.md)
 - [Quickstart dự thảo Gate B2 trên Colab CPU](GATE_B_QUICKSTART.md) và [đề xuất graph contract](docs/GATE_B_GRAPH_CONTRACT.md)
@@ -18,3 +18,7 @@ python scripts/audit_sources.py
 ```
 
 Audit tạo `results/source_audit/<run_id>/` theo mặc định local. Đặt `WORK_ROOT`, `DATA_ROOT`, `OUTPUT_ROOT` khi cần chuyển vị trí. Dùng `python scripts/acquire_datasets.py` để tải hoặc kiểm lại cache B1. Dùng `--verify-only` khi dùng raw đã sao chép. Notebook 01–03 thuộc Gate B2, chờ duyệt riêng.
+
+## Gate C · Colab CPU
+
+Mở [Gate_C_Master.ipynb](notebooks/Gate_C_Master.ipynb) và làm theo [Gate C Quickstart](GATE_C_QUICKSTART.md). Cấu hình source pin và chọn **Run all** để chạy literature, graph EDA, streams, queries, compatibility/pilot và suitability report. Dùng raw Gate B1 trên Drive. Mỗi lượt xuất checkpoint có checksum, báo cáo offline, experimental design và ZIP. [Phạm vi Gate C](GATE_C_PLAN.md), [Handoff](HANDOFF_REPORT.md).

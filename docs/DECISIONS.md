@@ -27,3 +27,16 @@ Các mục cần phê duyệt ở Gate B gồm bản phân phối được phép
 ## Tách Gate B thành B1 và B2
 
 Người dùng duyệt Gate B1 cho đúng bốn tệp có tên trong registry và đánh dấu `b1_acquisition`. Việc chưa tìm thấy giấy phép riêng không tự động chặn GET với hai bản SNAP vô hướng và NewSP công bố công khai trong phạm vi nghiên cứu đã duyệt. Giữ trạng thái điều khoản tường minh, ghi nguồn và kiểm tra hạn chế được công bố. Phạm vi này áp dụng cho CLI thu thập B1. Driver validation và điều kiện đọc dữ liệu của B2 chờ phê duyệt riêng.
+
+## Gate C · 06/12/2026
+
+| Quyết định | Phạm vi |
+| --- | --- |
+| Thực thi C1–C6 trong cùng notebook | Phê duyệt của Project Lead thay cho cổng xác nhận từng cell. Nghiệm thu cần ZIP từ Colab |
+| Dùng đúng bốn archive B1/B2 đã khóa | RapidFlow LiveJournal tiếp tục ưu tiên tìm kiếm. SNAP tĩnh dùng làm dự phòng và có provenance riêng |
+| Độ bậc theo bản ghi, density theo cặp không loop | Giữ record trùng và loop trong QC. SNB giữ incidence theo thứ tự cột, density tổng ghi không áp dụng. Hoãn components/k-core/triangles |
+| Chấp nhận whitespace cuối query NewSP | Không sửa raw. Giữ lỗi dòng trống bên trong và dòng sai định dạng theo vị trí gốc. Legacy khác schema và các nhãn ngoài domain có hồ sơ riêng |
+| SNB xác minh wire, giữ riêng stream | `num_events` đếm trước filter theo Datagen v1.0.0. Chưa chứng minh chính xác nguyên nhân từng dòng chênh lệch. Merge/projection/transaction semantics chờ duyệt |
+| Pilot exact k=0 | Giữ G₀ đầy đủ, prefix S chèn và chọn Q theo cấu trúc/kích thước trước chạy. E1 tích hợp và E2 full-G₀ chưa xác minh. Chưa chốt sample graph dùng cho benchmark |
+| Rubric 25/25/20/15/10/5 | Điểm thiếu bằng chứng thành khoảng. Sensitivity giữ trọng số, cố định một tiêu chí thành 3 cho mọi ứng viên, rồi so lại khoảng |
+| Khóa dependency và resume | NumPy đã có trong lock qua Matplotlib, nay khai báo trực tiếp cùng phiên bản. Kiểm lại SHA raw lúc resume, giữ attempt mới và xây lại báo cáo |

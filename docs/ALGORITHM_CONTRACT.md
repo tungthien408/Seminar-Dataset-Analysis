@@ -16,3 +16,15 @@ Kiểm tra tĩnh, đọc mã nguồn và test. Repo `iamqthanq/Seminar_RapidFlow
 - **Trạng thái release** — Manifest đề xuất `E2_C1_DM_B_LEGACY`, tình trạng `PROPOSED_FOR_FINAL_FREEZE`. Commit integration được khai báo là `11dc92c7b44d229167567908b8b784e5d41cd93a`, commit build của binary được khai báo là `141b9e3d3b55db20b95070a88e543d3cb260baa4`, khác commit đã đọc. Chưa lấy binary, xác minh hash thực tế, chạy test hoặc chứng minh parity trên E1/E2 thực. [Manifest freeze](https://github.com/iamqthanq/Seminar_RapidFlow/blob/a9d248183d11d0cb2baf29d49492b54c6a436614/docs/release/e2_freeze_manifest.json), [phạm vi IF-4/5](https://github.com/iamqthanq/Seminar_RapidFlow/blob/a9d248183d11d0cb2baf29d49492b54c6a436614/docs/release/e2_interfaces.md).
 
 Gate B cần chốt hợp đồng chuyển đổi dữ liệu riêng với nhóm. Với RapidFlow exact và E2, đối chiếu theo chính sách chung chỉ áp dụng ở `k=0`. Thử so sánh E1/E2 ở `k>0` còn phụ thuộc tích hợp E1 và hợp đồng parity thực.
+
+## Gate C · Kiểm tra lại checkout cục bộ
+
+Đọc checkout sạch của `Seminar_RapidFlow` tại `a2c8bba5592f23a145b4f18ad35097825db0ea5e` (nhánh feature RF38 trong môi trường này). Các kết luận Gate A ở trên giữ nguyên phạm vi commit. Gate C dùng nguồn RF-02 và Direction D tại commit mới để đối chiếu. [RF-02](https://github.com/iamqthanq/Seminar_RapidFlow/blob/a2c8bba5592f23a145b4f18ad35097825db0ea5e/docs/rf02_semantics_contract.md), [Direction D](https://github.com/iamqthanq/Seminar_RapidFlow/blob/a2c8bba5592f23a145b4f18ad35097825db0ea5e/docs/rapidflow_apx_contract.md).
+
+| Engine | Phạm vi có bằng chứng | Còn mở ở Gate C |
+| --- | --- | --- |
+| RapidFlow nguyên bản | Checkout upstream sạch tại `2ea4f4c35bcee95940a5e6c17a74a2a111afc2c1`, CLI `-d G0 -q Q -u S -num MAX -time_limit 25`. G0/Q ID unsigned dense và nhãn số, cạnh vô hướng, S có `e/-e`. Pilot đọc kết quả tổng và kiểm số update xử lý | Aggregate count không đủ đối chiếu tuples từng update |
+| E1 | RF-02 đếm exact embeddings, dùng open source RF làm kiểm soát k=0 | Chưa xác minh launcher tích hợp enum Q′, ownership/dedup và parity. Pilot E1 BLOCKED |
+| E2 | Direction D dùng fixed vertex universe, typed labels, simple undirected G0, injective/non-induced, `0 ≤ k < λ(Q)`, ENTERED/EXITED. Native harness hiện có dùng JSON arrays cho G0/Q/S, nạp cả JSON vào bộ nhớ và có chế độ containment 512 MiB | Gate C chưa có release/adapter đã xác minh cho NetFlow G0 đầy đủ. Không chạy protocol P4b hoặc thay đổi giới hạn của checkout thuật toán. Pilot E2 và parity BLOCKED |
+
+Nguồn [upstream CLI](https://github.com/shixuansun/RapidFlow/tree/2ea4f4c35bcee95940a5e6c17a74a2a111afc2c1#execute), [native CLI](https://github.com/iamqthanq/Seminar_RapidFlow/blob/a2c8bba5592f23a145b4f18ad35097825db0ea5e/tests/native/rapidflow_apx_engines/src/main.cpp), [harness runner](https://github.com/iamqthanq/Seminar_RapidFlow/blob/a2c8bba5592f23a145b4f18ad35097825db0ea5e/tests/native/rapidflow_apx_engines/src/harness_runner.cpp).

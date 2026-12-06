@@ -49,3 +49,7 @@ Metadata DataCite nêu đúng LDBC Dataset License. Điều khoản nguồn và 
 ### D03 · NetFlow
 
 Cùng liên kết artifact RapidFlow vẫn trả 404. NewSP công bố ZIP tại commit `c5c6eb05ce5059be0fa803d7a29d57cc26060a25`. Chưa tìm thấy điều khoản dành cho archive graph dẫn xuất hoặc bản raw được cấp quyền trong workspace. Mã nguồn ghim commit xác nhận thêm cạnh theo cả hai chiều và lưu khóa endpoint theo thứ tự chuẩn. Adapter dùng cách định danh này để kiểm replay, giữ bytes và thứ tự nguồn. SHA-256 của ZIP và G0/S trong registry vẫn là giá trị từ manifest nhóm đối với NewSP. Gate B chưa tính lại trên bytes thật. [Mã graph NewSP](https://github.com/hnuGraph/NewSP/blob/c5c6eb05ce5059be0fa803d7a29d57cc26060a25/NewSP/graph/graph.cpp), [manifest nhóm](https://github.com/iamqthanq/Seminar_RapidFlow/blob/a9d248183d11d0cb2baf29d49492b54c6a436614/configs/netflow_newsp_manifest.json), [điều khoản đối với trace gốc CAIDA](https://www-old.caida.org/data/passive/passive_2013_dataset.xml).
+
+## Gate C · 06/12/2026
+
+[Provenance theo archive](gate_c_literature/dataset_provenance.csv) dùng pin B1 và kiểm lại lúc chạy. [Truy tìm LiveJournal đã xử lý](gate_c_literature/livejournal_artifact_search.md) bổ sung NewSP và bộ CSM Experiments làm đầu mối riêng. Bản HKUST tiếp tục BLOCKED, bytes/phiên bản/điều khoản còn thiếu. [Literature evidence](gate_c_literature/literature_evidence.json) phân biệt các phép đếm của paper và phiên bản artifact, gồm NewSP Table IV báo 7 loại nhãn cạnh. Phép đo ZIP, schema, counts, hashes và phạm vi thực tế đi vào checkpoint từng run.

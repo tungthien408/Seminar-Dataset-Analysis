@@ -1,5 +1,54 @@
 # Bàn giao — Seminar-Dataset-Analysis
 
+## Gate C · Triển khai sẵn sàng để chạy trên Colab CPU
+
+**06/12/2026.** Đã triển khai C1–C6, xác minh fixture và chạy smoke local với raw thật. Nghiệm thu cần run Colab và ZIP do reviewer kiểm tra. Cấu hình mặc định chạy C2 toàn scope đang hỗ trợ; lượt smoke tổng hợp dùng prefix SNAP và NetFlow, lượt kiểm pilot riêng đọc G₀ NetFlow đầy đủ.
+
+### Bằng chứng Gate B2 và kiểm tra nguồn
+
+- Project Lead nghiệm thu Gate B2 từ commit `c97a23d52a1c7cb8c1d65a23bbcf15d5e1979df4`: bốn archive xác minh, 24 test pass, ba checkpoint Drive. IDs có trong notebook B2 tại workspace và trong brief. Lượt này không mở lại checkpoint Drive.
+- SNAP `20261204T134042Z-71a0167e1a06`. SNB `20261204T134303Z-c4aa4eabcfac`. NetFlow `20261204T134457Z-74034f55308b`.
+- Tái tính toàn bộ SHA-256 của cả bốn archive local. Đọc thêm NewSP paper tác giả, RapidFlow, SymBi, In-Depth Study và Datagen v1.0.0. LiveJournal HKUST vẫn không mở được. Chưa xác minh byte, license, checksum của bản xử lý. CSM Experiments có catalog đường dẫn G₀/S/Q nhưng public Zenodo record chưa mở được. [Hồ sơ nguồn](docs/gate_c_literature/literature_review.md), [truy tìm LiveJournal](docs/gate_c_literature/livejournal_artifact_search.md).
+- Kiểm cách nạp dữ liệu và đầu ra E2 ở checkout local sạch `a2c8bba5592f23a145b4f18ad35097825db0ea5e`, và RF upstream `2ea4f4c35bcee95940a5e6c17a74a2a111afc2c1`. Giữ nguyên repository thuật toán. [Hợp đồng](docs/ALGORITHM_CONTRACT.md).
+
+### Thay đổi bàn giao
+
+| File | Nội dung |
+| --- | --- |
+| `notebooks/Gate_C_Master.ipynb`, `scripts/run_gate_c.py`, `configs/gate_c.json` | Entry point Run all, source commit hoặc ZIP ghim hash, CPU config, preflight, unit tests, CLI |
+| `src/seminar_eda/gate_c/` | QC và metrics; literal source-order stream; Q và λ; pilot; scoring; tiến độ, resume, HTML/Markdown, figures và ZIP |
+| `docs/gate_c_literature/` | Năm deliverable C1, rubric định nghĩa trước, proposal E1/E2 |
+| `src/seminar_eda/gate_b/newsp.py`, `tests/test_gate_c.py` | Regression whitespace cuối Q, fixture EDA/replay/sampling, resume và failure propagation |
+| `pyproject.toml`, `uv.lock`, `scripts/check_notebooks.py` | Khai báo NumPy trực tiếp cùng version đã khóa, hỗ trợ lint Master |
+| README, RESEARCH_PLAN, GATE_C_PLAN, GATE_C_QUICKSTART, docs quyết định/hợp đồng/từ điển | Phạm vi Gate C, nguồn, công thức, hướng dẫn review và tái chạy |
+
+### Kết quả đo local
+
+| Kiểm tra | Kết quả |
+| --- | --- |
+| `uv export --offline --locked --no-emit-project` với Python 3.14.9 và `uv pip sync --require-hashes` trong venv sạch | Lock export thành công, 47 packages được sync cho interpreter này, gồm NumPy 2.5.5, Matplotlib 3.10.8, zstandard 0.25.0 |
+| `PYTHONPATH=src python -m unittest discover -s tests -v` trong venv khóa | 34 test pass, gồm 24 Gate A/B và 10 Gate C |
+| `ruff check src scripts tests` và `git diff --check` | Pass |
+| `PYTHONPATH=src python scripts/check_notebooks.py --gate-b` và `--gate-c` | Validate source 01–03 và Gate_C_Master, không chạy kernel Colab |
+| Smoke raw local `20261206T140623Z-e60008d804b9` | Tất cả SHA archive khớp. SNAP và NetFlow C2 đọc prefix 50.000 dòng. C2/C3 SNB đọc toàn archive, C3 NetFlow đọc toàn sáu stream, C4 kiểm toàn bộ Q |
+| Smoke NetFlow riêng `20261206T140623Z-8fb429aebbf9` | C2 đủ 3.114.895 bản ghi đỉnh, 2.849.732 bản ghi cạnh, 10.174 đỉnh cô lập, 8 nhãn cạnh. RapidFlow nguyên bản đọc full G₀ và xử lý đủ 100 insertion đầu cho ba Q. Tất cả count = 0 và được giữ trong hồ sơ. Wall 3,21–3,46 s, peak RSS 839.552–889.508 KiB theo từng child |
+| Rerun pilot | Cùng G₀ SHA, S prefix SHA, ba Q và query digests, 100 update/case và count = 0 như run `20261206T140226Z-c01cae9a3181`. Thời gian thay đổi theo runtime |
+| Package smoke | Hai run `PARTIAL` có C6 thành công. Đọc lại ZIP CRC, danh sách file và SHA-256 mọi artifact. Kiểm trực quan PNG mẫu; review tất cả figure ở Colab còn mở |
+
+Các ZIP local [smoke tổng hợp](results/gate-c-smoke/20261206T140623Z-e60008d804b9/gate_c_evidence.zip) và [smoke RapidFlow/NetFlow](results/gate-c-netflow-smoke/20261206T140623Z-8fb429aebbf9/gate_c_evidence.zip) nằm trong thư mục ignored. Đây là hồ sơ triển khai, không thay run Colab.
+
+### Những điểm quyết định workload
+
+- **NetFlow NewSP** là ứng viên chính có điều kiện. Sáu stream replay đủ **60.000** thao tác trên trạng thái cặp bị tác động từ cùng G₀ độc lập. Trong **2.700** Q, **2.670** có schema graph đơn có nhãn và **30** legacy tách riêng. **12/12** Q Gate B2 chấp nhận whitespace cuối. Q `Nquery180_8/Q_136` giữ nguyên nhãn cạnh ngoài G₀ `32513`, có hồ sơ riêng và không được chọn cho pilot. Tương hợp chữ ký nhãn không đồng nghĩa có nghiệm. Sampling chưa cần cho pilot RF dùng prefix. Bộ Q/stream ở Gate D có thể giữ thêm strata zero-event và event-bearing có quy tắc được chốt trước.
+- **SNB SF0.1** dùng làm ứng viên bổ sung. Đọc đủ **287.330** dòng wire, kiểm schema từng opcode và hai checksum stream được nhúng. Metadata **321.484**. Counter trước export cutoff giải thích khả năng có chênh lệch **34.154** nhưng chưa quy toàn bộ chênh lệch cho cutoff. Merge, projection, semantics và replay transaction vẫn mở.
+- **LiveJournal SNAP** dự phòng cấu trúc tĩnh. Chưa kiểm full SNAP local. Tiếp tục tìm artifact RapidFlow có provenance rõ, hoặc xin duyệt một biến thể tái tạo riêng nếu cần.
+- **Benchmark E1/E2** còn BLOCKED về launcher E1, I/O release E2 phù hợp G₀ đầy đủ, so sánh per-update và quyền dùng lại từng bản dẫn xuất. Cần phê duyệt contract chung, strata, k và dataset chính trước Gate D. Không có số đo speedup.
+
+Chạy [Master Notebook](notebooks/Gate_C_Master.ipynb) theo [Quickstart](GATE_C_QUICKSTART.md). Commit chính thức chưa chứa thay đổi Gate C. Dùng source ZIP có SHA-256 nếu chạy trước khi Project Lead quyết định commit. Resume bằng `RESUME_RUN_ID`; runner kiểm lại archive và checkpoint, giữ attempt mới và tạo ZIP mới. Không có commit hoặc push trong phiên triển khai.
+
+---
+
+
 ## Gate B1 · Dataset Acquisition
 
 Đã tải SNAP LiveJournal vô hướng và NetFlow NewSP, tái sử dụng hai archive SNB SF0.1. Bốn archive có mặt trong `data/raw/` và đã kiểm tra tính toàn vẹn. Ghi nhận hash, nguồn, phiên bản nếu có và timestamp trong [manifest](configs/dataset_acquisition_manifest.json). [Báo cáo Gate B1 và hướng dẫn đưa raw lên Drive](DATASET_ACQUISITION_REPORT.md).
