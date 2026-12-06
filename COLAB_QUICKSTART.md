@@ -1,5 +1,7 @@
 # Gate A+ trên Google Colab CPU
 
+Gate D1 dùng notebook riêng và source ZIP cùng SHA-256. [Gate D1 Quickstart](GATE_D1_QUICKSTART.md)
+
 Mục tiêu là chạy fixture và `00_source_audit.ipynb`, kiểm SHA-256, rồi lưu checkpoint và log vào Drive. Thực hiện trên **Colab hosted runtime**, chọn **Runtime → Change runtime type → Python 3**, accelerator **None/CPU**. Bắt đầu với runtime mới. Nếu đang dùng phiên khác, giữ kết quả cần thiết trước khi tạo runtime mới. [Hướng dẫn runtime Colab](https://research.google.com/colaboratory/runtime-version-faq.html)
 
 ## Chuẩn bị source

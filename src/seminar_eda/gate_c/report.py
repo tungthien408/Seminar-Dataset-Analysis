@@ -41,11 +41,20 @@ def _csv(path: Path, rows: list[dict], columns: list[str] | None = None) -> None
 class Report:
     """Render offline views from the same verified summaries and CSVs."""
 
-    def __init__(self, output: Path, run: Path) -> None:
+    def __init__(
+        self,
+        output: Path,
+        run: Path,
+        *,
+        title: str = "Gate C · Mức độ phù hợp của dataset",
+        file_stem: str = "DATASET_SUITABILITY_REPORT",
+    ) -> None:
         self.output = output
         self.run = run
-        self.markdown = ["# Gate C · Mức độ phù hợp của dataset\n"]
-        self.html = ["<h1>Gate C · Mức độ phù hợp của dataset</h1>"]
+        self.title = title
+        self.file_stem = file_stem
+        self.markdown = [f"# {title}\n"]
+        self.html = [f"<h1>{escape(title)}</h1>"]
 
     def heading(self, title: str) -> None:
         self.markdown.append(f"\n## {title}\n")
@@ -94,7 +103,7 @@ class Report:
         )
 
     def save(self) -> None:
-        (self.output / "DATASET_SUITABILITY_REPORT.md").write_text(
+        (self.output / f"{self.file_stem}.md").write_text(
             "\n".join(self.markdown), encoding="utf-8"
         )
         style = """
@@ -105,10 +114,10 @@ class Report:
         .table{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}
         th,td{padding:.45rem .7rem;border-bottom:1px solid #DCE3EB;vertical-align:top}
         """
-        (self.output / "DATASET_SUITABILITY_REPORT.html").write_text(
+        (self.output / f"{self.file_stem}.html").write_text(
             '<!doctype html><html lang="vi"><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
-            f"<title>Gate C · {escape(self.run.name)}</title><style>{style}</style>"
+            f"<title>{escape(self.title)} · {escape(self.run.name)}</title><style>{style}</style>"
             "<body>" + "\n".join(self.html) + "</body></html>",
             encoding="utf-8",
         )
@@ -162,7 +171,7 @@ def _plot(
             "scope": "Exactly the rows and scope columns in the figure CSV",
             "units": "Defined by CSV column names and chart axes",
             "plot_method": "Matplotlib, DejaVu Sans, SVG paths; zeros retained in source tables",
-            "seed": None,
+            "seed": identity.get("selection_seed"),
             "visual_review": "PENDING_REVIEWER",
             "svg": base.with_suffix(".svg").name,
             "png": base.with_suffix(".png").name,

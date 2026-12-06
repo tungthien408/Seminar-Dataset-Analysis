@@ -40,3 +40,14 @@ Người dùng duyệt Gate B1 cho đúng bốn tệp có tên trong registry v�
 | Pilot exact k=0 | Giữ G₀ đầy đủ, prefix S chèn và chọn Q theo cấu trúc/kích thước trước chạy. E1 tích hợp và E2 full-G₀ chưa xác minh. Chưa chốt sample graph dùng cho benchmark |
 | Rubric 25/25/20/15/10/5 | Điểm thiếu bằng chứng thành khoảng. Sensitivity giữ trọng số, cố định một tiêu chí thành 3 cho mọi ứng viên, rồi so lại khoảng |
 | Khóa dependency và resume | NumPy đã có trong lock qua Matplotlib, nay khai báo trực tiếp cùng phiên bản. Kiểm lại SHA raw lúc resume, giữ attempt mới và xây lại báo cáo |
+
+## Gate D1 · 06/12/2026
+
+| Quyết định | Phạm vi |
+| --- | --- |
+| NetFlow NewSP là dataset chính | Quyết định Project Lead. Tiếp tục tìm LiveJournal đã xử lý, tạm dừng SNB |
+| Chọn Q trước khi chạy | Lấy 10 Q cho mỗi nhãn cạnh 0, 1, 2. Cân bằng theo cả số đỉnh, cạnh, loại cấu trúc và min-cut, dùng seed 42 để xếp trong tầng. Giữ khác biệt cấu trúc chi tiết và nhãn đỉnh khi diễn giải |
+| Khảo sát hai mức k | RapidFlow nguyên bản báo số exact, E2 RF69 báo sự kiện ngưỡng approximate. Chênh lệch ENTERED chỉ tính trên cặp hoàn tất ở luồng chèn và Q thỏa k=1. Phạm vi đối chiếu E1/oracle toàn NetFlow còn mở |
+| D1.4 theo điều kiện tài nguyên | Tắt mặc định, dùng Q đã khóa khi bật và replay Ndeletion50 từ G₀ nguyên bản |
+| Colab CPU cho matching | Local kiểm raw, fixture và native nhỏ. Manifest phân biệt case chưa chạy, timeout, failed, ngoài miền và lượt hoàn tất với 0 sự kiện |
+| Giữ notebook nghiệm thu Gate C | Test cấu trúc kiểm source của notebook đã có output nghiệm thu. Kiểm định Gate D1 tiếp tục yêu cầu notebook source không có output |

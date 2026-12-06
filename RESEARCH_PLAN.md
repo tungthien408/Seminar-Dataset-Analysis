@@ -122,3 +122,7 @@ Tham chiếu môi trường: https://research.google.com/colaboratory/faq.html
 ## Gate C · Phạm vi được phê duyệt 06/12/2026
 
 [Gate C Plan](GATE_C_PLAN.md) thay cho cấu hình sampling dự kiến ở phạm vi thực thi Gate C. Thực thi C1–C6 qua [Master Notebook](notebooks/Gate_C_Master.ipynb), với raw B1 đã xác minh và B2 đã được nghiệm thu theo các run ID trong handoff. Giảm số Q và lấy prefix S trước khi thiết kế sample vertex. Các size và seed trong `configs/pilot.json` vẫn là đề xuất lịch sử. Chấm theo [rubric duyệt](docs/gate_c_literature/rubric.json), giữ khoảng cho evidence thiếu và dùng điều kiện bắt buộc cho benchmark. Dataset chính và chuyển semantics còn thuộc Gate D.
+
+## Gate D1 · Phạm vi đã duyệt 06/12/2026
+
+Project Lead chọn NetFlow NewSP làm dataset thực nghiệm chính. Ưu tiên reuse Q tác giả, giữ G₀ và toàn bộ Ninsertion, khảo sát mức phát sinh sự kiện với RapidFlow gốc k=0 và E2 k=1 trong miền hợp lệ. Luồng Ndeletion50 chỉ chạy bổ sung từ cùng G₀ khi có tài nguyên. Xem [Gate D1 Quickstart](GATE_D1_QUICKSTART.md).

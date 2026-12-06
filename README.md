@@ -1,6 +1,6 @@
 # Seminar-Dataset-Analysis
 
-Dự án EDA đồ thị phục vụ nghiên cứu Approximate Continuous Subgraph Matching với RapidFlow + Framework và RapidFlow-APX. Gate A, A+, B1 và B2 đã được nghiệm thu trong phạm vi tương ứng. **Gate C** có runner C1–C6 và đang chờ lần chạy nghiệm thu trên Colab CPU. Ba nguồn khảo sát là LiveJournal, LDBC SNB Interactive và NetFlow.
+Dự án EDA đồ thị phục vụ nghiên cứu Approximate Continuous Subgraph Matching với RapidFlow + Framework và RapidFlow-APX. Gate A đến Gate C đã được nghiệm thu trong phạm vi tương ứng. Project Lead chọn NetFlow NewSP cho thực nghiệm chính và tiếp tục tìm LiveJournal đã xử lý làm dataset thứ hai. LDBC SNB Interactive tạm dừng.
 
 - [Báo cáo tải và hướng dẫn đưa raw lên Drive](DATASET_ACQUISITION_REPORT.md)
 - [Quickstart dự thảo Gate B2 trên Colab CPU](GATE_B_QUICKSTART.md) và [đề xuất graph contract](docs/GATE_B_GRAPH_CONTRACT.md)
@@ -22,3 +22,7 @@ Audit tạo `results/source_audit/<run_id>/` theo mặc định local. Đặt `W
 ## Gate C · Colab CPU
 
 Mở [Gate_C_Master.ipynb](notebooks/Gate_C_Master.ipynb) và làm theo [Gate C Quickstart](GATE_C_QUICKSTART.md). Cấu hình source pin và chọn **Run all** để chạy literature, graph EDA, streams, queries, compatibility/pilot và suitability report. Dùng raw Gate B1 trên Drive. Mỗi lượt xuất checkpoint có checksum, báo cáo offline, experimental design và ZIP. [Phạm vi Gate C](GATE_C_PLAN.md), [Handoff](HANDOFF_REPORT.md).
+
+## Gate D1 · Khả năng phát sinh nghiệm trên NetFlow
+
+Mở [Gate_D1_Master.ipynb](notebooks/Gate_D1_Master.ipynb) và làm theo [Gate D1 Quickstart](GATE_D1_QUICKSTART.md). Runner khóa Q NewSP trước khi chạy, kiểm kê độ phủ nhãn và giữ đầy đủ G₀ cùng luồng chèn 10.000 cập nhật. Đầu ra gồm trạng thái từng Q, bảng sự kiện, HTML, Markdown, hình và ZIP có SHA-256.

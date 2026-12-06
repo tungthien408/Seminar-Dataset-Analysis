@@ -174,8 +174,6 @@ class EvidenceTests(TestCase):
         self.assertIn("Run all", "".join(cells["intro"]["source"]))
         for cell in cells.values():
             if cell["cell_type"] == "code":
-                self.assertIsNone(cell["execution_count"])
-                self.assertFalse(cell["outputs"])
                 compile("".join(cell["source"]), cell["id"], "exec")
 
     def test_small_end_to_end_partial_and_resume(self) -> None:

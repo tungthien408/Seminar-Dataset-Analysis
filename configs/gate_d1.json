@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "queries_per_label": 10,
+  "selection_seed": 42,
+  "bin_updates": 1000,
+  "timeout_seconds": 180,
+  "ram_limit_mib": 4096,
+  "disk_reserve_mib": 512,
+  "max_case_file_mib": 64,
+  "deletion_queries_per_label": 0
+}
