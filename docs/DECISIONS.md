@@ -51,3 +51,10 @@ Người dùng duyệt Gate B1 cho đúng bốn tệp có tên trong registry v�
 | D1.4 theo điều kiện tài nguyên | Tắt mặc định, dùng Q đã khóa khi bật và replay Ndeletion50 từ G₀ nguyên bản |
 | Colab CPU cho matching | Local kiểm raw, fixture và native nhỏ. Manifest phân biệt case chưa chạy, timeout, failed, ngoài miền và lượt hoàn tất với 0 sự kiện |
 | Giữ notebook nghiệm thu Gate C | Test cấu trúc kiểm source của notebook đã có output nghiệm thu. Kiểm định Gate D1 tiếp tục yêu cầu notebook source không có output |
+
+## Gate D2 · Quy tắc chuẩn bị workload
+
+- Dùng NetFlow NewSP từ Gate B1. G₀ xuất dưới dạng đồ thị con cảm sinh, ID và nhãn gốc. Năm tập đỉnh dùng prefix của cùng một thứ tự. Mỗi stream được lọc theo cả hai endpoint và bắt đầu lại từ cùng G₀. Việc chọn full-retained hoặc prefix chung được hoãn đến D3.
+- Screening seed 42 ở XS/S với uniform, BFS, random walk và update-aware. Mọi candidate chạy cùng giới hạn tài nguyên. Xếp hạng theo số cặp size/stream giữ ít nhất 25 update, rồi TV nhãn cạnh, TV bậc và mức giữ update. Seed phụ chỉ kiểm độ nhạy. Update-aware dùng thông tin stream để chọn đỉnh nên các chỉ số trên mẫu mang điều kiện workload.
+- Tái sử dụng Q NewSP, khóa danh sách theo hash, loại lặp bằng kiểm đẳng cấu chính xác có nhãn và lấy luân phiên nhóm nhãn, tầng cấu trúc. Giữ nguyên bytes và identity của Q được chọn. Q×k hợp lệ khi `0 ≤ k < λ(Q)`. So sánh giữa các k dùng giao của các tập Q đủ điều kiện.
+- Pilot dùng E2 tại RF69 đã ghim. Native IF-4 yêu cầu không gian địa chỉ không giới hạn. Runner dùng shared IF-3 với giới hạn ngoài tiến trình, prefix và dung lượng file. Evidence NetFlow ghi sự kiện engine báo cáo; đối chiếu tuple chính xác chạy trên fixture. Tích hợp E1 thật và xác nhận Colab vẫn cần evidence riêng.

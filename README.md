@@ -26,3 +26,7 @@ Mở [Gate_C_Master.ipynb](notebooks/Gate_C_Master.ipynb) và làm theo [Gate C 
 ## Gate D1 · Khả năng phát sinh nghiệm trên NetFlow
 
 Mở [Gate_D1_Master.ipynb](notebooks/Gate_D1_Master.ipynb) và làm theo [Gate D1 Quickstart](GATE_D1_QUICKSTART.md). Runner khóa Q NewSP trước khi chạy, kiểm kê độ phủ nhãn và giữ đầy đủ G₀ cùng luồng chèn 10.000 cập nhật. Đầu ra gồm trạng thái từng Q, bảng sự kiện, HTML, Markdown, hình và ZIP có SHA-256.
+
+## Gate D2 · Chuẩn bị workload NetFlow
+
+D2 tạo các đồ thị con cảm sinh lồng nhau, giữ thứ tự sáu stream độc lập, khóa Q gốc và kiểm miền k theo D-R. Mở [Gate_D2_Master.ipynb](notebooks/Gate_D2_Master.ipynb) trên Colab CPU và làm theo [Gate D2 Quickstart](GATE_D2_QUICKSTART.md). Hai ZIP riêng chứa workload và evidence. Pilot E2 có giới hạn thời gian, bộ nhớ và dung lượng file. Benchmark chính thức trên Kaggle CPU thuộc giai đoạn sau.

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "seed": 42,
+  "extra_seeds": [],
+  "sizes": {"xs": 10000, "s": 50000, "m": 100000, "l": 500000, "xl": 1000000},
+  "screen_sizes": ["xs", "s"],
+  "min_updates": 25,
+  "main_queries": 60,
+  "pilot_queries": 8,
+  "pilot_sizes": ["xs", "s"],
+  "pilot_max_cases": 24,
+  "pilot_prefix_updates": 100,
+  "pilot_timeout_seconds": 15,
+  "stage_timeout_seconds": 240,
+  "ram_limit_mib": 3072,
+  "disk_reserve_mib": 512,
+  "max_case_file_mib": 16
+}

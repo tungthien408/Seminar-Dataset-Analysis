@@ -29,6 +29,7 @@ def main() -> None:
     action.add_argument("--execute-gate-b", action="store_true")
     action.add_argument("--gate-c", action="store_true", help="Validate Gate C Master source")
     action.add_argument("--gate-d1", action="store_true", help="Validate Gate D1 Master source")
+    action.add_argument("--gate-d2", action="store_true", help="Validate Gate D2 Master source")
     args = parser.parse_args()
     paths = sorted(path for path in (ROOT / "notebooks").glob("*.ipynb") if path.name[0].isdigit())
     if args.gate_b or args.execute_gate_b:
@@ -38,11 +39,14 @@ def main() -> None:
         expected = [f"{index:02}" for index in range(6)]
     if [path.name[:2] for path in paths] != expected:
         raise ValueError(f"Expected notebooks numbered {', '.join(expected)}")
-    masters = [ROOT / "notebooks" / f"Gate_{gate}_Master.ipynb" for gate in ("C", "D1")]
-    if args.gate_c or args.gate_d1:
-        paths = [masters[0 if args.gate_c else 1]]
+    masters = {
+        gate: ROOT / "notebooks" / f"Gate_{gate.upper()}_Master.ipynb" for gate in ("c", "d1", "d2")
+    }
+    selected = [path for gate, path in masters.items() if getattr(args, f"gate_{gate}")]
+    if selected:
+        paths = selected
     elif not (args.gate_b or args.execute_gate_b or args.execute_audit):
-        paths.extend(master for master in masters if master.exists())
+        paths.extend(master for master in masters.values() if master.exists())
     for path in paths:
         notebook = nbformat.read(path, as_version=4)
         nbformat.validate(notebook)
