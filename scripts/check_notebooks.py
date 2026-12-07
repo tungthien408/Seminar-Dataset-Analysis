@@ -30,6 +30,9 @@ def main() -> None:
     action.add_argument("--gate-c", action="store_true", help="Validate Gate C Master source")
     action.add_argument("--gate-d1", action="store_true", help="Validate Gate D1 Master source")
     action.add_argument("--gate-d2", action="store_true", help="Validate Gate D2 Master source")
+    action.add_argument(
+        "--gate-d3", action="store_true", help="Validate Seminar Benchmark Master source"
+    )
     args = parser.parse_args()
     paths = sorted(path for path in (ROOT / "notebooks").glob("*.ipynb") if path.name[0].isdigit())
     if args.gate_b or args.execute_gate_b:
@@ -42,6 +45,7 @@ def main() -> None:
     masters = {
         gate: ROOT / "notebooks" / f"Gate_{gate.upper()}_Master.ipynb" for gate in ("c", "d1", "d2")
     }
+    masters["d3"] = ROOT / "notebooks" / "Seminar_Benchmark_Master.ipynb"
     selected = [path for gate, path in masters.items() if getattr(args, f"gate_{gate}")]
     if selected:
         paths = selected

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "measurement_mode": "if4-v2-digest",
+  "timing_contract": "IF4-cumulative-step",
+  "engines": {
+    "E1": {"status": "REAL_E1_INTEGRATION_PENDING", "package_manifest_sha256": null},
+    "E2": {
+      "status": "REAL_E2_HANDOFF_PENDING",
+      "package_manifest_sha256": null,
+      "audited_contract_commit": "a9d248183d11d0cb2baf29d49492b54c6a436614",
+      "rf65_candidate_commit": "141b9e3d3b55db20b95070a88e543d3cb260baa4",
+      "rf65_candidate_sha256": "7881fecc37b99803765a2cf875c09c4e4e1c0f66688ba3102c32dd09913bfb29"
+    }
+  }
+}

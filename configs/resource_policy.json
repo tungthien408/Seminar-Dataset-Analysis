@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "memory_bytes": 25769803776,
+  "host_reserve_bytes": 2147483648,
+  "monitor": "linux-proc-sampled-tree-rss",
+  "sample_seconds": 0.1,
+  "minimum_launch_seconds": 60,
+  "checkpoint_seconds": 39600,
+  "safe_stop_seconds": 41400,
+  "disk_reserve_bytes": 536870912,
+  "process_stop_grace_seconds": 2,
+  "execution_timeout_seconds": null,
+  "thread_limit": null,
+  "logical_work_limit": null,
+  "file_limit_bytes": null,
+  "tuple_limit": null
+}

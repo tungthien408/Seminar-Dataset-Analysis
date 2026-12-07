@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "semantics": "D-R-1.0",
+  "digest_version": "if3-siphash24-le-v1",
+  "seed": 42,
+  "core_suite": "CORE12",
+  "core_size": 12,
+  "pilot_large_enabled": false,
+  "official_approval_sha256": null,
+  "optional_enabled": [],
+  "d2": {
+    "run_id": "20261207T003117Z-4d3eb9eb6724",
+    "published_commit": "fe6f6ffeb5cc78f3f379c213177660492e9996b3",
+    "workload_sha256": "a040cead803608c44c51d5cab6e82fff0d15cb7a262e9a8417d42ebb33096f8a",
+    "evidence_sha256": "ef4eeb7841334894cb86d08b1bdefe9cca4acf7b42b854da46f09e0fb40dedd0"
+  }
+}

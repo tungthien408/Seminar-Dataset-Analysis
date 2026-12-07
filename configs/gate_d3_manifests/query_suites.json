@@ -1,0 +1,2207 @@
+{
+  "core_selection": {
+    "Nquery150_10/Q_130": {
+      "new_strata": [
+        [
+          "edges",
+          10
+        ]
+      ],
+      "rank": 7,
+      "reason": "Greedy uncovered strata, rarity tie-break, then seeded SHA-256",
+      "seed_tie_break_sha256": "004bbdbf53142702f120afde9d355c6f2bf59e5729a6af51999beb32fa868cd8"
+    },
+    "Nquery150_12/Q_2": {
+      "new_strata": [
+        [
+          "connectivity",
+          3
+        ],
+        [
+          "edges",
+          12
+        ],
+        [
+          "labels",
+          [
+            "1"
+          ]
+        ],
+        [
+          "vertices",
+          7
+        ]
+      ],
+      "rank": 3,
+      "reason": "Greedy uncovered strata, rarity tie-break, then seeded SHA-256",
+      "seed_tie_break_sha256": "aa551eb6634d36545472e97875b16407e9ab2c0f1413bc67dc1766ee4c96d510"
+    },
+    "Nquery150_12/Q_96": {
+      "new_strata": [],
+      "rank": 12,
+      "reason": "Greedy uncovered strata, rarity tie-break, then seeded SHA-256",
+      "seed_tie_break_sha256": "177038e483cc3ca457446a792e8c08c69f51b11e052ad2d974a22400292b05c0"
+    },
+    "Nquery150_14/Q_0": {
+      "new_strata": [],
+      "rank": 8,
+      "reason": "Greedy uncovered strata, rarity tie-break, then seeded SHA-256",
+      "seed_tie_break_sha256": "023bef64c5df3135aa0f0b9a195d3e04b39743c39abff1a96eeaa7efc29e5d1f"
+    },
+    "Nquery150_6/Q_118": {
+      "new_strata": [
+        [
+          "connectivity",
+          2
+        ],
+        [
+          "edges",
+          6
+        ],
+        [
+          "label",
+          "1"
+        ],
+        [
+          "label",
+          "3"
+        ],
+        [
+          "labels",
+          [
+            "1",
+            "3"
+          ]
+        ],
+        [
+          "topology",
+          "dense"
+        ],
+        [
+          "vertices",
+          5
+        ]
+      ],
+      "rank": 1,
+      "reason": "Greedy uncovered strata, rarity tie-break, then seeded SHA-256",
+      "seed_tie_break_sha256": "509d486c7f50da2248ca474d8df36e03eb777b0394178d67317ee1a580242ecf"
+    },
+    "Nquery150_8/Q_138": {
+      "new_strata": [],
+      "rank": 9,
+      "reason": "Greedy uncovered strata, rarity tie-break, then seeded SHA-256",
+      "seed_tie_break_sha256": "0a0aca82543057926c4a7e178ea7bd5af3d54137a9475477f69527f1ce88236c"
+    },
+    "Nquery180_12/Q_83": {
+      "new_strata": [],
+      "rank": 10,
+      "reason": "Greedy uncovered strata, rarity tie-break, then seeded SHA-256",
+      "seed_tie_break_sha256": "1000651b8ae2a92125866284b388d27b2e8c7aa2177b58487f310e2fa32a2996"
+    },
+    "Nquery180_14/Q_2": {
+      "new_strata": [],
+      "rank": 11,
+      "reason": "Greedy uncovered strata, rarity tie-break, then seeded SHA-256",
+      "seed_tie_break_sha256": "134fc86d0b8b522cef53cb75d27d35a55f196c2351be241735f8a106f845d6fa"
+    },
+    "Nquery180_14/Q_25": {
+      "new_strata": [
+        [
+          "edges",
+          14
+        ],
+        [
+          "labels",
+          [
+            "0"
+          ]
+        ],
+        [
+          "vertices",
+          9
+        ]
+      ],
+      "rank": 5,
+      "reason": "Greedy uncovered strata, rarity tie-break, then seeded SHA-256",
+      "seed_tie_break_sha256": "6da77c9725119443531b7a00f756d17aee5a8cd05163ab752fd76f7537f7f69b"
+    },
+    "Nquery180_16/Q_6": {
+      "new_strata": [
+        [
+          "connectivity",
+          4
+        ],
+        [
+          "vertices",
+          8
+        ]
+      ],
+      "rank": 6,
+      "reason": "Greedy uncovered strata, rarity tie-break, then seeded SHA-256",
+      "seed_tie_break_sha256": "8d1dcd06a2c04696df9076785121f7f25b362ae479985a12471e69151e35c092"
+    },
+    "Nquery180_16/Q_78": {
+      "new_strata": [
+        [
+          "edges",
+          16
+        ],
+        [
+          "label",
+          "2"
+        ],
+        [
+          "labels",
+          [
+            "2"
+          ]
+        ],
+        [
+          "topology",
+          "sparse"
+        ],
+        [
+          "vertices",
+          10
+        ]
+      ],
+      "rank": 2,
+      "reason": "Greedy uncovered strata, rarity tie-break, then seeded SHA-256",
+      "seed_tie_break_sha256": "86f1be3c29a7a34fbf0e9c97bbc4585653fa03ae584e4c14a818a41ed3f8ab05"
+    },
+    "Nquery180_8/Q_41": {
+      "new_strata": [
+        [
+          "edges",
+          8
+        ],
+        [
+          "label",
+          "0"
+        ],
+        [
+          "labels",
+          [
+            "0",
+            "1"
+          ]
+        ],
+        [
+          "vertices",
+          6
+        ]
+      ],
+      "rank": 4,
+      "reason": "Greedy uncovered strata, rarity tie-break, then seeded SHA-256",
+      "seed_tie_break_sha256": "71f721dc6a7ec0eb5172b36982d063382f24ecab665a8d06adcbe632441c92d8"
+    }
+  },
+  "queries": {
+    "Nquery150_10/Q_130": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "density": 0.47619047619047616,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "0": 7,
+        "1": 3
+      },
+      "edges": 10,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-004.graph",
+      "sha256": "920378c3c05297b49e5ccc4c87385f8d0856655a636fb383caf7a1ae5c7a58f3",
+      "source_member": "netflow/Nquery/Nquery150_10/Q_130",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 7
+      },
+      "vertices": 7
+    },
+    "Nquery150_12/Q_2": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "density": 0.5714285714285714,
+      "edge_connectivity": 3,
+      "edge_labels": {
+        "1": 12
+      },
+      "edges": 12,
+      "eligible_k": [
+        0,
+        1,
+        2
+      ],
+      "path": "queries/main/q-048.graph",
+      "sha256": "07c5860dce6a46db33896090e4160ec9d5e11431df020b9d055db5fe7b0a3029",
+      "source_member": "netflow/Nquery/Nquery150_12/Q_2",
+      "symmetry": null,
+      "topology": "dense",
+      "vertex_labels": {
+        "0": 7
+      },
+      "vertices": 7
+    },
+    "Nquery150_12/Q_47": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "density": 0.42857142857142855,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "0": 12
+      },
+      "edges": 12,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-013.graph",
+      "sha256": "3133c56b5c06fe323760eecf5244964c34b26b8c79c89b24424a10cb556ea86b",
+      "source_member": "netflow/Nquery/Nquery150_12/Q_47",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 8
+      },
+      "vertices": 8
+    },
+    "Nquery150_12/Q_96": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "density": 0.42857142857142855,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "2": 12
+      },
+      "edges": 12,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-015.graph",
+      "sha256": "935bf4f6613809ad5f40ba446ff3250030ae15674edec1f7f5898d1992a68ebc",
+      "source_member": "netflow/Nquery/Nquery150_12/Q_96",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 8
+      },
+      "vertices": 8
+    },
+    "Nquery150_14/Q_0": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "density": 0.5,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "1": 14
+      },
+      "edges": 14,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-058.graph",
+      "sha256": "61523fe92fd1ed7711f200b5798c36a84b57b6b86d2c09bdf4bb2d28d563bb5b",
+      "source_member": "netflow/Nquery/Nquery150_14/Q_0",
+      "symmetry": null,
+      "topology": "dense",
+      "vertex_labels": {
+        "0": 8
+      },
+      "vertices": 8
+    },
+    "Nquery150_14/Q_4": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "density": 0.5,
+      "edge_connectivity": 3,
+      "edge_labels": {
+        "1": 14
+      },
+      "edges": 14,
+      "eligible_k": [
+        0,
+        1,
+        2
+      ],
+      "path": "queries/main/q-044.graph",
+      "sha256": "39f0b0e0fed072dc239cbc4167d6e8a3219c78399549d3d06bea71cfb9a3affd",
+      "source_member": "netflow/Nquery/Nquery150_14/Q_4",
+      "symmetry": null,
+      "topology": "dense",
+      "vertex_labels": {
+        "0": 8
+      },
+      "vertices": 8
+    },
+    "Nquery150_14/Q_48": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "density": 0.3888888888888889,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "0": 14
+      },
+      "edges": 14,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-025.graph",
+      "sha256": "c84f87c0adddd74dc178e1313f1bd3877b2021a3de99b244e7ffbc03fe9c3ea0",
+      "source_member": "netflow/Nquery/Nquery150_14/Q_48",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 9
+      },
+      "vertices": 9
+    },
+    "Nquery150_14/Q_70": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "density": 0.3888888888888889,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "1": 14
+      },
+      "edges": 14,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-026.graph",
+      "sha256": "ce4fb43e133b29cca1ab07c5d68db67dc08469f4308f7437ed3e2df8bab27395",
+      "source_member": "netflow/Nquery/Nquery150_14/Q_70",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 9
+      },
+      "vertices": 9
+    },
+    "Nquery150_16/Q_130": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "density": 0.35555555555555557,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "0": 16
+      },
+      "edges": 16,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-001.graph",
+      "sha256": "737d7311a9a7291e5fd2136d5f3323f5f82bc30eca5dcb40e99481f440295f3f",
+      "source_member": "netflow/Nquery/Nquery150_16/Q_130",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 10
+      },
+      "vertices": 10
+    },
+    "Nquery150_16/Q_139": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "density": 0.35555555555555557,
+      "edge_connectivity": 1,
+      "edge_labels": {
+        "0": 16
+      },
+      "edges": 16,
+      "eligible_k": [
+        0
+      ],
+      "path": "queries/main/q-043.graph",
+      "sha256": "5498702bd56f28c255833d835f2c09cce99b92d9c6f8420b4a324b2b7bad9db4",
+      "source_member": "netflow/Nquery/Nquery150_16/Q_139",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 10
+      },
+      "vertices": 10
+    },
+    "Nquery150_16/Q_144": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "density": 0.35555555555555557,
+      "edge_connectivity": 1,
+      "edge_labels": {
+        "1": 16
+      },
+      "edges": 16,
+      "eligible_k": [
+        0
+      ],
+      "path": "queries/main/q-038.graph",
+      "sha256": "90ea78de3a88a03c06efe3a764a9b8e364105bef8e9f2c4c1a6e2a7f692b077c",
+      "source_member": "netflow/Nquery/Nquery150_16/Q_144",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 10
+      },
+      "vertices": 10
+    },
+    "Nquery150_16/Q_56": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "density": 0.35555555555555557,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "0": 16
+      },
+      "edges": 16,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-051.graph",
+      "sha256": "9835dc577670fca9853f0ee25ceecfeabd5e745afd15d05a4ab589b43ad9e198",
+      "source_member": "netflow/Nquery/Nquery150_16/Q_56",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 10
+      },
+      "vertices": 10
+    },
+    "Nquery150_16/Q_97": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "density": 0.35555555555555557,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "1": 16
+      },
+      "edges": 16,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-014.graph",
+      "sha256": "d5633fea1183faff2e2d3bdd87054da4839ff1251cd62a8e3b7033c3b7805d91",
+      "source_member": "netflow/Nquery/Nquery150_16/Q_97",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 10
+      },
+      "vertices": 10
+    },
+    "Nquery150_6/Q_118": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "density": 0.6,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "1": 3,
+        "3": 3
+      },
+      "edges": 6,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-028.graph",
+      "sha256": "fccb838ba683454ec6019635a831831a28f63b20c7da635827799f8de8ac8fb7",
+      "source_member": "netflow/Nquery/Nquery150_6/Q_118",
+      "symmetry": null,
+      "topology": "dense",
+      "vertex_labels": {
+        "0": 5
+      },
+      "vertices": 5
+    },
+    "Nquery150_6/Q_44": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "density": 0.6,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "1": 6
+      },
+      "edges": 6,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-018.graph",
+      "sha256": "e6e7ad01eaab173b98960b09646f655b29b3280366adfb461665af1d98a62814",
+      "source_member": "netflow/Nquery/Nquery150_6/Q_44",
+      "symmetry": null,
+      "topology": "dense",
+      "vertex_labels": {
+        "0": 5
+      },
+      "vertices": 5
+    },
+    "Nquery150_6/Q_95": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "density": 0.6,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "2": 6
+      },
+      "edges": 6,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-011.graph",
+      "sha256": "975c00b92efd9e63fe198cf183db4a2a10c2136612ded08d0839fdb20843333a",
+      "source_member": "netflow/Nquery/Nquery150_6/Q_95",
+      "symmetry": null,
+      "topology": "dense",
+      "vertex_labels": {
+        "0": 5
+      },
+      "vertices": 5
+    },
+    "Nquery150_8/Q_138": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "density": 0.5333333333333333,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "0": 8
+      },
+      "edges": 8,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-055.graph",
+      "sha256": "eba68679514741c6531c38a897ac6ac5cfc0eea28c72c52191482a489f68563a",
+      "source_member": "netflow/Nquery/Nquery150_8/Q_138",
+      "symmetry": null,
+      "topology": "dense",
+      "vertex_labels": {
+        "0": 6
+      },
+      "vertices": 6
+    },
+    "Nquery150_8/Q_141": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "density": 0.5333333333333333,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "2": 8
+      },
+      "edges": 8,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-023.graph",
+      "sha256": "4bb071703aef68768e9dcbe6d0cbc9e473391b14478f4651f2004702d3824bef",
+      "source_member": "netflow/Nquery/Nquery150_8/Q_141",
+      "symmetry": null,
+      "topology": "dense",
+      "vertex_labels": {
+        "0": 6
+      },
+      "vertices": 6
+    },
+    "Nquery150_8/Q_31": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "density": 0.5333333333333333,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "1": 8
+      },
+      "edges": 8,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-002.graph",
+      "sha256": "a2adb33686f06b831efb6ca49f4dc507efb2d8954385d37ffff66d3c495e72ff",
+      "source_member": "netflow/Nquery/Nquery150_8/Q_31",
+      "symmetry": null,
+      "topology": "dense",
+      "vertex_labels": {
+        "0": 6
+      },
+      "vertices": 6
+    },
+    "Nquery150_8/Q_82": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "density": 0.5333333333333333,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "0": 8
+      },
+      "edges": 8,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-017.graph",
+      "sha256": "903c8f1f9176a48ecfc988434ef66aaaac0b9883ee8da24573fdef862c165b5a",
+      "source_member": "netflow/Nquery/Nquery150_8/Q_82",
+      "symmetry": null,
+      "topology": "dense",
+      "vertex_labels": {
+        "0": 6
+      },
+      "vertices": 6
+    },
+    "Nquery180_12/Q_101": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "density": 0.42857142857142855,
+      "edge_connectivity": 1,
+      "edge_labels": {
+        "0": 12
+      },
+      "edges": 12,
+      "eligible_k": [
+        0
+      ],
+      "path": "queries/main/q-041.graph",
+      "sha256": "453b039847181a166679796b3bc0f2db1ba54dc7dff97182ac1a8dc735e9500e",
+      "source_member": "netflow/Nquery/Nquery180_12/Q_101",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 8
+      },
+      "vertices": 8
+    },
+    "Nquery180_12/Q_102": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "density": 0.42857142857142855,
+      "edge_connectivity": 1,
+      "edge_labels": {
+        "1": 12
+      },
+      "edges": 12,
+      "eligible_k": [
+        0
+      ],
+      "path": "queries/main/q-046.graph",
+      "sha256": "3230284195ef890f191c1b517ae210906520f550afba51e6110eb31dfef8c427",
+      "source_member": "netflow/Nquery/Nquery180_12/Q_102",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 8
+      },
+      "vertices": 8
+    },
+    "Nquery180_12/Q_13": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "density": 0.42857142857142855,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "0": 12
+      },
+      "edges": 12,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-053.graph",
+      "sha256": "19490ef72672b05699d1c1a4592ed30d12a9437aafba877a722b17ecb809c7d9",
+      "source_member": "netflow/Nquery/Nquery180_12/Q_13",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 8
+      },
+      "vertices": 8
+    },
+    "Nquery180_12/Q_162": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "density": 0.3333333333333333,
+      "edge_connectivity": 1,
+      "edge_labels": {
+        "1": 12
+      },
+      "edges": 12,
+      "eligible_k": [
+        0
+      ],
+      "path": "queries/main/q-052.graph",
+      "sha256": "b47ebe52a7bae917177f9b46b972a5ebec91e63fb852093b2c0a844cffb39e98",
+      "source_member": "netflow/Nquery/Nquery180_12/Q_162",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 9
+      },
+      "vertices": 9
+    },
+    "Nquery180_12/Q_163": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "density": 0.3333333333333333,
+      "edge_connectivity": 1,
+      "edge_labels": {
+        "2": 12
+      },
+      "edges": 12,
+      "eligible_k": [
+        0
+      ],
+      "path": "queries/main/q-035.graph",
+      "sha256": "b292bed71aaf3eff8de4066c63015305c1c28c58b220ba8c89ae25ddebad9da2",
+      "source_member": "netflow/Nquery/Nquery180_12/Q_163",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 9
+      },
+      "vertices": 9
+    },
+    "Nquery180_12/Q_166": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "density": 0.3333333333333333,
+      "edge_connectivity": 1,
+      "edge_labels": {
+        "0": 12
+      },
+      "edges": 12,
+      "eligible_k": [
+        0
+      ],
+      "path": "queries/main/q-029.graph",
+      "sha256": "b2dd8b5997e8190d24811446b87188b8365d73654ebede79f9d76e6a9bf0d9da",
+      "source_member": "netflow/Nquery/Nquery180_12/Q_166",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 9
+      },
+      "vertices": 9
+    },
+    "Nquery180_12/Q_83": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "density": 0.42857142857142855,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "1": 12
+      },
+      "edges": 12,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-030.graph",
+      "sha256": "b44111062055b447748c7c08025b25bb39aab68569481f9dfeddc952caabbd0a",
+      "source_member": "netflow/Nquery/Nquery180_12/Q_83",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 8
+      },
+      "vertices": 8
+    },
+    "Nquery180_14/Q_104": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "density": 0.3888888888888889,
+      "edge_connectivity": 1,
+      "edge_labels": {
+        "1": 14
+      },
+      "edges": 14,
+      "eligible_k": [
+        0
+      ],
+      "path": "queries/main/q-040.graph",
+      "sha256": "9e0ed6e9aed1960fd5ff05fffc12409118f0f2c91644e8d644047c0ed6628d5f",
+      "source_member": "netflow/Nquery/Nquery180_14/Q_104",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 9
+      },
+      "vertices": 9
+    },
+    "Nquery180_14/Q_127": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "density": 0.3111111111111111,
+      "edge_connectivity": 1,
+      "edge_labels": {
+        "0": 14
+      },
+      "edges": 14,
+      "eligible_k": [
+        0
+      ],
+      "path": "queries/main/q-021.graph",
+      "sha256": "9de78ce543634ed37ed30473bc4002cb54d2f90c150d12de18cf27aa4f4c46e7",
+      "source_member": "netflow/Nquery/Nquery180_14/Q_127",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 10
+      },
+      "vertices": 10
+    },
+    "Nquery180_14/Q_128": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "density": 0.3111111111111111,
+      "edge_connectivity": 1,
+      "edge_labels": {
+        "1": 14
+      },
+      "edges": 14,
+      "eligible_k": [
+        0
+      ],
+      "path": "queries/main/q-042.graph",
+      "sha256": "28407e67c4132ece3debb1902098e91a7b86bc5882e55659028ea0b339e455c8",
+      "source_member": "netflow/Nquery/Nquery180_14/Q_128",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 10
+      },
+      "vertices": 10
+    },
+    "Nquery180_14/Q_159": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "density": 0.3111111111111111,
+      "edge_connectivity": 1,
+      "edge_labels": {
+        "2": 14
+      },
+      "edges": 14,
+      "eligible_k": [
+        0
+      ],
+      "path": "queries/main/q-031.graph",
+      "sha256": "7ee47cbc821fb071cac4a47ed15093a8dd803687f115c68695c123fab4a146a5",
+      "source_member": "netflow/Nquery/Nquery180_14/Q_159",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 10
+      },
+      "vertices": 10
+    },
+    "Nquery180_14/Q_161": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "density": 0.3111111111111111,
+      "edge_connectivity": 1,
+      "edge_labels": {
+        "0": 14
+      },
+      "edges": 14,
+      "eligible_k": [
+        0
+      ],
+      "path": "queries/main/q-057.graph",
+      "sha256": "214e44d1c93858969d9dd973446871e92eaad048072060479df8dd332bb1e92f",
+      "source_member": "netflow/Nquery/Nquery180_14/Q_161",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 10
+      },
+      "vertices": 10
+    },
+    "Nquery180_14/Q_2": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "density": 0.5,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "0": 14
+      },
+      "edges": 14,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-049.graph",
+      "sha256": "6321e65690c3d25e925009a0836dad329a68433f28229113f7c9a6bf251ee8f0",
+      "source_member": "netflow/Nquery/Nquery180_14/Q_2",
+      "symmetry": null,
+      "topology": "dense",
+      "vertex_labels": {
+        "0": 8
+      },
+      "vertices": 8
+    },
+    "Nquery180_14/Q_25": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "density": 0.3888888888888889,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "0": 14
+      },
+      "edges": 14,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-059.graph",
+      "sha256": "92023579a00a7ba464def5fd7cf209cbca5042b0cb375f1c949f51cb3ad48c40",
+      "source_member": "netflow/Nquery/Nquery180_14/Q_25",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 9
+      },
+      "vertices": 9
+    },
+    "Nquery180_14/Q_69": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "density": 0.3888888888888889,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "2": 14
+      },
+      "edges": 14,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-007.graph",
+      "sha256": "a06159126d217eeddb9248f79b418ff393a48eeebba7ef77e548cc0334dfa824",
+      "source_member": "netflow/Nquery/Nquery180_14/Q_69",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 9
+      },
+      "vertices": 9
+    },
+    "Nquery180_14/Q_73": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "density": 0.3888888888888889,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "0": 1,
+        "1": 13
+      },
+      "edges": 14,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-020.graph",
+      "sha256": "522ea72ad8291d3d02d69ff59830847c1cca0750d486530f27c3e68cf96b5893",
+      "source_member": "netflow/Nquery/Nquery180_14/Q_73",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 9
+      },
+      "vertices": 9
+    },
+    "Nquery180_14/Q_96": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "density": 0.3888888888888889,
+      "edge_connectivity": 1,
+      "edge_labels": {
+        "0": 14
+      },
+      "edges": 14,
+      "eligible_k": [
+        0
+      ],
+      "path": "queries/main/q-039.graph",
+      "sha256": "45f62ed08fe980f31895897f26f16f7fc9a336675b3c96ed483cce28b2f52947",
+      "source_member": "netflow/Nquery/Nquery180_14/Q_96",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 9
+      },
+      "vertices": 9
+    },
+    "Nquery180_16/Q_128": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "density": 0.2909090909090909,
+      "edge_connectivity": 1,
+      "edge_labels": {
+        "1": 16
+      },
+      "edges": 16,
+      "eligible_k": [
+        0
+      ],
+      "path": "queries/main/q-050.graph",
+      "sha256": "39074581e040411ad5c1edc4f59d4be5f8538284c1544871f38a6736c4782654",
+      "source_member": "netflow/Nquery/Nquery180_16/Q_128",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 11
+      },
+      "vertices": 11
+    },
+    "Nquery180_16/Q_138": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "density": 0.24242424242424243,
+      "edge_connectivity": 1,
+      "edge_labels": {
+        "0": 16
+      },
+      "edges": 16,
+      "eligible_k": [
+        0
+      ],
+      "path": "queries/main/q-045.graph",
+      "sha256": "901f7d9987fe76b792c730b71c27493d8fe55dee8cd6f1b12dd63083220e04cb",
+      "source_member": "netflow/Nquery/Nquery180_16/Q_138",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 12
+      },
+      "vertices": 12
+    },
+    "Nquery180_16/Q_139": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "density": 0.24242424242424243,
+      "edge_connectivity": 1,
+      "edge_labels": {
+        "1": 16
+      },
+      "edges": 16,
+      "eligible_k": [
+        0
+      ],
+      "path": "queries/main/q-056.graph",
+      "sha256": "da1a4787fea86495ba67cc5f49f5748525619e5b7d2985201d37dd94cd892a8a",
+      "source_member": "netflow/Nquery/Nquery180_16/Q_139",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 12
+      },
+      "vertices": 12
+    },
+    "Nquery180_16/Q_148": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "density": 0.2909090909090909,
+      "edge_connectivity": 1,
+      "edge_labels": {
+        "0": 16
+      },
+      "edges": 16,
+      "eligible_k": [
+        0
+      ],
+      "path": "queries/main/q-037.graph",
+      "sha256": "47cc2c0710f9769ae7cf43ad2300b8e56608e9e924cb462f3522211e4336ed3f",
+      "source_member": "netflow/Nquery/Nquery180_16/Q_148",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 11
+      },
+      "vertices": 11
+    },
+    "Nquery180_16/Q_21": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "density": 0.4444444444444444,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "1": 16
+      },
+      "edges": 16,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-022.graph",
+      "sha256": "111bcdc3d90312db03c82c80acdd4fb41f1982e54080ef838acffe5d39a44646",
+      "source_member": "netflow/Nquery/Nquery180_16/Q_21",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 9
+      },
+      "vertices": 9
+    },
+    "Nquery180_16/Q_6": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "density": 0.5714285714285714,
+      "edge_connectivity": 4,
+      "edge_labels": {
+        "1": 16
+      },
+      "edges": 16,
+      "eligible_k": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "path": "queries/main/q-060.graph",
+      "sha256": "bf9206220d6763c0fbea563e81c54ac7fc981ae5c0a5f976626e3f12f0767660",
+      "source_member": "netflow/Nquery/Nquery180_16/Q_6",
+      "symmetry": null,
+      "topology": "dense",
+      "vertex_labels": {
+        "0": 8
+      },
+      "vertices": 8
+    },
+    "Nquery180_16/Q_78": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "density": 0.35555555555555557,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "2": 16
+      },
+      "edges": 16,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-019.graph",
+      "sha256": "77e28d0d08d5929005280b6b025bfdd6b0a86febadf2ff69e48194cb87c4571c",
+      "source_member": "netflow/Nquery/Nquery180_16/Q_78",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 10
+      },
+      "vertices": 10
+    },
+    "Nquery180_6/Q_154": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "density": 0.4,
+      "edge_connectivity": 1,
+      "edge_labels": {
+        "0": 5,
+        "2": 1
+      },
+      "edges": 6,
+      "eligible_k": [
+        0
+      ],
+      "path": "queries/main/q-036.graph",
+      "sha256": "42f350c606b53d276dde1964aa1427490d872b8317a00ac87023a5a586b33eea",
+      "source_member": "netflow/Nquery/Nquery180_6/Q_154",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 6
+      },
+      "vertices": 6
+    },
+    "Nquery180_6/Q_159": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "density": 0.4,
+      "edge_connectivity": 1,
+      "edge_labels": {
+        "1": 6
+      },
+      "edges": 6,
+      "eligible_k": [
+        0
+      ],
+      "path": "queries/main/q-054.graph",
+      "sha256": "3f10a582e028067dbe8e05363cc2c3974342111a75bf1f121e915b5f6ba9146c",
+      "source_member": "netflow/Nquery/Nquery180_6/Q_159",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 6
+      },
+      "vertices": 6
+    },
+    "Nquery180_6/Q_163": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "density": 0.4,
+      "edge_connectivity": 1,
+      "edge_labels": {
+        "2": 6
+      },
+      "edges": 6,
+      "eligible_k": [
+        0
+      ],
+      "path": "queries/main/q-027.graph",
+      "sha256": "337ce7c4377136431e62554acd86573f873c5d0c86f1254a0a73270b8151ade1",
+      "source_member": "netflow/Nquery/Nquery180_6/Q_163",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 6
+      },
+      "vertices": 6
+    },
+    "Nquery180_6/Q_173": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "density": 0.4,
+      "edge_connectivity": 1,
+      "edge_labels": {
+        "0": 6
+      },
+      "edges": 6,
+      "eligible_k": [
+        0
+      ],
+      "path": "queries/main/q-047.graph",
+      "sha256": "d76f83a6b1c877397cd27dd688aba9c0618c2475c83ac7c4e72ffdb7f25741ad",
+      "source_member": "netflow/Nquery/Nquery180_6/Q_173",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 6
+      },
+      "vertices": 6
+    },
+    "Nquery180_6/Q_174": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "density": 0.4,
+      "edge_connectivity": 1,
+      "edge_labels": {
+        "0": 4,
+        "2": 2
+      },
+      "edges": 6,
+      "eligible_k": [
+        0
+      ],
+      "path": "queries/main/q-016.graph",
+      "sha256": "1582bcc177036ae1396c636c0c7aec3a743474fe006e9f8c5cac9546a84caeea",
+      "source_member": "netflow/Nquery/Nquery180_6/Q_174",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 6
+      },
+      "vertices": 6
+    },
+    "Nquery180_6/Q_43": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "density": 0.6,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "0": 6
+      },
+      "edges": 6,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-009.graph",
+      "sha256": "bdc8097ac53cec1e30d88712ac4f856886f0daca7c509d90a1c29f16ec0b2eaa",
+      "source_member": "netflow/Nquery/Nquery180_6/Q_43",
+      "symmetry": null,
+      "topology": "dense",
+      "vertex_labels": {
+        "0": 5
+      },
+      "vertices": 5
+    },
+    "Nquery180_6/Q_87": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "density": 0.6,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "0": 4,
+        "1": 2
+      },
+      "edges": 6,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-008.graph",
+      "sha256": "1cdf8a161afa56d9792a514035f69d6339903a693fcd5efeeda92bac80dc807c",
+      "source_member": "netflow/Nquery/Nquery180_6/Q_87",
+      "symmetry": null,
+      "topology": "dense",
+      "vertex_labels": {
+        "0": 5
+      },
+      "vertices": 5
+    },
+    "Nquery180_8/Q_142": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "density": 0.38095238095238093,
+      "edge_connectivity": 1,
+      "edge_labels": {
+        "1": 8
+      },
+      "edges": 8,
+      "eligible_k": [
+        0
+      ],
+      "path": "queries/main/q-010.graph",
+      "sha256": "e043f2da2f1e407b4f34d7421c3067595927c9739743846a6f20a186cd2f2573",
+      "source_member": "netflow/Nquery/Nquery180_8/Q_142",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 7
+      },
+      "vertices": 7
+    },
+    "Nquery180_8/Q_158": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "density": 0.38095238095238093,
+      "edge_connectivity": 1,
+      "edge_labels": {
+        "0": 5,
+        "1": 3
+      },
+      "edges": 8,
+      "eligible_k": [
+        0
+      ],
+      "path": "queries/main/q-024.graph",
+      "sha256": "53208c38bf55fdb5bb28341a3c816bc0210d8f44c711ca6b8d6c21d9987fae61",
+      "source_member": "netflow/Nquery/Nquery180_8/Q_158",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 7
+      },
+      "vertices": 7
+    },
+    "Nquery180_8/Q_169": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "density": 0.38095238095238093,
+      "edge_connectivity": 1,
+      "edge_labels": {
+        "0": 8
+      },
+      "edges": 8,
+      "eligible_k": [
+        0
+      ],
+      "path": "queries/main/q-033.graph",
+      "sha256": "abdd09d78ee059ef989331215c95d3624e5c500cd7e504aa92934f543e7f1404",
+      "source_member": "netflow/Nquery/Nquery180_8/Q_169",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 7
+      },
+      "vertices": 7
+    },
+    "Nquery180_8/Q_41": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "density": 0.5333333333333333,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "0": 1,
+        "1": 7
+      },
+      "edges": 8,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-032.graph",
+      "sha256": "74a05adf2d4d0bcacaafad6fed8ae93c4857220753f55aa708e93ca9e748773c",
+      "source_member": "netflow/Nquery/Nquery180_8/Q_41",
+      "symmetry": null,
+      "topology": "dense",
+      "vertex_labels": {
+        "0": 6
+      },
+      "vertices": 6
+    },
+    "Nquery180_8/Q_75": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "density": 0.5333333333333333,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "0": 4,
+        "1": 4
+      },
+      "edges": 8,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-012.graph",
+      "sha256": "779ec6888b0e4ce333c4b0e76ce626d098a9acbac3a16d20d19a9282e10a9dd8",
+      "source_member": "netflow/Nquery/Nquery180_8/Q_75",
+      "symmetry": null,
+      "topology": "dense",
+      "vertex_labels": {
+        "0": 6
+      },
+      "vertices": 6
+    },
+    "Nquery210_10/Q_141": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "density": 0.35714285714285715,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "1": 10
+      },
+      "edges": 10,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-034.graph",
+      "sha256": "d386f9a1b76046115bf39c09da30c05b3e119b0b98b919b4b681c3d981776c9a",
+      "source_member": "netflow/Nquery/Nquery210_10/Q_141",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 8
+      },
+      "vertices": 8
+    },
+    "Nquery210_10/Q_61": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "density": 0.47619047619047616,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "1": 10
+      },
+      "edges": 10,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-006.graph",
+      "sha256": "a74ac81140a4d430b8c67a7b93ad4c3a2e1274bc57886c52acfd5398f0aae7d8",
+      "source_member": "netflow/Nquery/Nquery210_10/Q_61",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 7
+      },
+      "vertices": 7
+    },
+    "Nquery210_10/Q_79": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "density": 0.47619047619047616,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "2": 10
+      },
+      "edges": 10,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-003.graph",
+      "sha256": "e0be261bcb367cbcecbc59cc96ac54208fb3c408cf866915c4ce010d67b867d1",
+      "source_member": "netflow/Nquery/Nquery210_10/Q_79",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 7
+      },
+      "vertices": 7
+    },
+    "Nquery240_10/Q_190": {
+      "coordinates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "density": 0.47619047619047616,
+      "edge_connectivity": 2,
+      "edge_labels": {
+        "0": 10
+      },
+      "edges": 10,
+      "eligible_k": [
+        0,
+        1
+      ],
+      "path": "queries/main/q-005.graph",
+      "sha256": "4ed27054124f023716dcae16426f8a8bfa014a9b9e260a56025859c3ae22c37f",
+      "source_member": "netflow/Nquery/Nquery240_10/Q_190",
+      "symmetry": null,
+      "topology": "sparse",
+      "vertex_labels": {
+        "0": 7
+      },
+      "vertices": 7
+    }
+  },
+  "seed": 42,
+  "suites": {
+    "APX35": [
+      "Nquery150_16/Q_130",
+      "Nquery150_8/Q_31",
+      "Nquery210_10/Q_79",
+      "Nquery150_10/Q_130",
+      "Nquery240_10/Q_190",
+      "Nquery210_10/Q_61",
+      "Nquery180_14/Q_69",
+      "Nquery180_6/Q_87",
+      "Nquery180_6/Q_43",
+      "Nquery150_6/Q_95",
+      "Nquery180_8/Q_75",
+      "Nquery150_12/Q_47",
+      "Nquery150_16/Q_97",
+      "Nquery150_12/Q_96",
+      "Nquery150_8/Q_82",
+      "Nquery150_6/Q_44",
+      "Nquery180_16/Q_78",
+      "Nquery180_14/Q_73",
+      "Nquery180_16/Q_21",
+      "Nquery150_8/Q_141",
+      "Nquery150_14/Q_48",
+      "Nquery150_14/Q_70",
+      "Nquery150_6/Q_118",
+      "Nquery180_12/Q_83",
+      "Nquery180_8/Q_41",
+      "Nquery210_10/Q_141",
+      "Nquery150_14/Q_4",
+      "Nquery150_12/Q_2",
+      "Nquery180_14/Q_2",
+      "Nquery150_16/Q_56",
+      "Nquery180_12/Q_13",
+      "Nquery150_8/Q_138",
+      "Nquery150_14/Q_0",
+      "Nquery180_14/Q_25",
+      "Nquery180_16/Q_6"
+    ],
+    "CORE12": [
+      "Nquery150_6/Q_118",
+      "Nquery180_16/Q_78",
+      "Nquery150_12/Q_2",
+      "Nquery180_8/Q_41",
+      "Nquery180_14/Q_25",
+      "Nquery180_16/Q_6",
+      "Nquery150_10/Q_130",
+      "Nquery150_14/Q_0",
+      "Nquery150_8/Q_138",
+      "Nquery180_12/Q_83",
+      "Nquery180_14/Q_2",
+      "Nquery150_12/Q_96"
+    ],
+    "EXACT_ONLY25": [
+      "Nquery180_8/Q_142",
+      "Nquery180_6/Q_174",
+      "Nquery180_14/Q_127",
+      "Nquery180_8/Q_158",
+      "Nquery180_6/Q_163",
+      "Nquery180_12/Q_166",
+      "Nquery180_14/Q_159",
+      "Nquery180_8/Q_169",
+      "Nquery180_12/Q_163",
+      "Nquery180_6/Q_154",
+      "Nquery180_16/Q_148",
+      "Nquery150_16/Q_144",
+      "Nquery180_14/Q_96",
+      "Nquery180_14/Q_104",
+      "Nquery180_12/Q_101",
+      "Nquery180_14/Q_128",
+      "Nquery150_16/Q_139",
+      "Nquery180_16/Q_138",
+      "Nquery180_12/Q_102",
+      "Nquery180_6/Q_173",
+      "Nquery180_16/Q_128",
+      "Nquery180_12/Q_162",
+      "Nquery180_6/Q_159",
+      "Nquery180_16/Q_139",
+      "Nquery180_14/Q_161"
+    ],
+    "EXTENDED": [
+      "Nquery150_14/Q_4",
+      "Nquery150_12/Q_2",
+      "Nquery180_16/Q_6"
+    ],
+    "MAIN60": [
+      "Nquery150_16/Q_130",
+      "Nquery150_8/Q_31",
+      "Nquery210_10/Q_79",
+      "Nquery150_10/Q_130",
+      "Nquery240_10/Q_190",
+      "Nquery210_10/Q_61",
+      "Nquery180_14/Q_69",
+      "Nquery180_6/Q_87",
+      "Nquery180_6/Q_43",
+      "Nquery180_8/Q_142",
+      "Nquery150_6/Q_95",
+      "Nquery180_8/Q_75",
+      "Nquery150_12/Q_47",
+      "Nquery150_16/Q_97",
+      "Nquery150_12/Q_96",
+      "Nquery180_6/Q_174",
+      "Nquery150_8/Q_82",
+      "Nquery150_6/Q_44",
+      "Nquery180_16/Q_78",
+      "Nquery180_14/Q_73",
+      "Nquery180_14/Q_127",
+      "Nquery180_16/Q_21",
+      "Nquery150_8/Q_141",
+      "Nquery180_8/Q_158",
+      "Nquery150_14/Q_48",
+      "Nquery150_14/Q_70",
+      "Nquery180_6/Q_163",
+      "Nquery150_6/Q_118",
+      "Nquery180_12/Q_166",
+      "Nquery180_12/Q_83",
+      "Nquery180_14/Q_159",
+      "Nquery180_8/Q_41",
+      "Nquery180_8/Q_169",
+      "Nquery210_10/Q_141",
+      "Nquery180_12/Q_163",
+      "Nquery180_6/Q_154",
+      "Nquery180_16/Q_148",
+      "Nquery150_16/Q_144",
+      "Nquery180_14/Q_96",
+      "Nquery180_14/Q_104",
+      "Nquery180_12/Q_101",
+      "Nquery180_14/Q_128",
+      "Nquery150_16/Q_139",
+      "Nquery150_14/Q_4",
+      "Nquery180_16/Q_138",
+      "Nquery180_12/Q_102",
+      "Nquery180_6/Q_173",
+      "Nquery150_12/Q_2",
+      "Nquery180_14/Q_2",
+      "Nquery180_16/Q_128",
+      "Nquery150_16/Q_56",
+      "Nquery180_12/Q_162",
+      "Nquery180_12/Q_13",
+      "Nquery180_6/Q_159",
+      "Nquery150_8/Q_138",
+      "Nquery180_16/Q_139",
+      "Nquery180_14/Q_161",
+      "Nquery150_14/Q_0",
+      "Nquery180_14/Q_25",
+      "Nquery180_16/Q_6"
+    ],
+    "PILOT8": [
+      "Nquery150_16/Q_130",
+      "Nquery150_8/Q_31",
+      "Nquery210_10/Q_79",
+      "Nquery150_10/Q_130",
+      "Nquery240_10/Q_190",
+      "Nquery210_10/Q_61",
+      "Nquery180_14/Q_69",
+      "Nquery180_6/Q_87"
+    ]
+  }
+}

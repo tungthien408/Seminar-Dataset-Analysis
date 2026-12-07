@@ -30,3 +30,7 @@ Mở [Gate_D1_Master.ipynb](notebooks/Gate_D1_Master.ipynb) và làm theo [Gate 
 ## Gate D2 · Chuẩn bị workload NetFlow
 
 D2 tạo các đồ thị con cảm sinh lồng nhau, giữ thứ tự sáu stream độc lập, khóa Q gốc và kiểm miền k theo D-R. Mở [Gate_D2_Master.ipynb](notebooks/Gate_D2_Master.ipynb) trên Colab CPU và làm theo [Gate D2 Quickstart](GATE_D2_QUICKSTART.md). Hai ZIP riêng chứa workload và evidence. Pilot E2 có giới hạn thời gian, bộ nhớ và dung lượng file. Benchmark chính thức trên Kaggle CPU thuộc giai đoạn sau.
+
+## Gate D3 · Benchmark hạ tầng Kaggle CPU
+
+D3 dùng lại workload và provenance của D2, khóa chín experiment và chuẩn bị runner cặp E1/E2, checkpoint, resume và tổng hợp evidence. Xem [D3 Quickstart](GATE_D3_QUICKSTART.md), [Master Notebook](notebooks/Seminar_Benchmark_Master.ipynb) và [báo cáo tích hợp](GATE_D3_REPORT.md). D4 và benchmark chính thức chờ bàn giao engine và xác minh trên Kaggle.

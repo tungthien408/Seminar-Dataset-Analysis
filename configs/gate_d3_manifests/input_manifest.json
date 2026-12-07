@@ -1,0 +1,143 @@
+{
+  "d2_archive_sha256": "a040cead803608c44c51d5cab6e82fff0d15cb7a262e9a8417d42ebb33096f8a",
+  "d2_published_commit": "fe6f6ffeb5cc78f3f379c213177660492e9996b3",
+  "d2_raw_source": {
+    "bytes": 41559499,
+    "filename": "netflow.zip",
+    "sha256": "19460c5a69723ba108c484de26da79a616edff915f76de3f6bca7f6a12f4e66a",
+    "source_revision": "ICDE 2024, c5c6eb05ce5059be0fa803d7a29d57cc26060a25",
+    "status": "PASS",
+    "uri": "https://raw.githubusercontent.com/hnuGraph/NewSP/c5c6eb05ce5059be0fa803d7a29d57cc26060a25/netflow.zip"
+  },
+  "d2_run_id": "20261207T003117Z-4d3eb9eb6724",
+  "d2_run_identity": {
+    "config_sha256": "42bea293d34ee84fe7111fefa2dee0835731e5cf55c0f33562093f589d2f7a95",
+    "git": {
+      "commit": "218afad272b9e9ba63154157b0792e65db7ccf9c",
+      "dirty": true
+    },
+    "numpy": "2.5.5",
+    "raw_sha256": "19460c5a69723ba108c484de26da79a616edff915f76de3f6bca7f6a12f4e66a",
+    "source_pin": null,
+    "source_sha256": "0961ea2087884aaa623753cd8f2be01e602bbe1182acb9f34f555df042985f05"
+  },
+  "graphs": {
+    "L": {
+      "P50": 1,
+      "P95": 1,
+      "P99": 2,
+      "components": 19563,
+      "degree_max": 41994,
+      "degree_mean": 1.932284,
+      "density": 3.8645757291514586e-06,
+      "edge_labels": {
+        "0": 215105,
+        "1": 747,
+        "2": 267215,
+        "3": 2,
+        "4": 1,
+        "5": 1
+      },
+      "edges": 483071,
+      "graph_file": "datasets/netflow-l/graph/Ndata.graph",
+      "isolates": 13001,
+      "largest_component_share": 0.93601,
+      "sha256": "d69d055cd3416a3b5d877f8acf472c216d3c9d58f3ca8169612c3f6125b5831e",
+      "vertices": 500000
+    },
+    "M": {
+      "P50": 1,
+      "P95": 1,
+      "P99": 3,
+      "components": 19965,
+      "degree_max": 26170,
+      "degree_mean": 1.62438,
+      "density": 1.6243962439624396e-05,
+      "edge_labels": {
+        "0": 15460,
+        "1": 747,
+        "2": 65008,
+        "3": 2,
+        "4": 1,
+        "5": 1
+      },
+      "edges": 81219,
+      "graph_file": "datasets/netflow-m/graph/Ndata.graph",
+      "isolates": 13099,
+      "largest_component_share": 0.65517,
+      "sha256": "dd911fe55bd2da574d0973b8eb7f9c09abe6ba55871a4e48e6e4d96e195808f9",
+      "vertices": 100000
+    },
+    "S": {
+      "P50": 1,
+      "P95": 1,
+      "P99": 3,
+      "components": 13323,
+      "degree_max": 26170,
+      "degree_mean": 1.49444,
+      "density": 2.9889397787955757e-05,
+      "edge_labels": {
+        "0": 3695,
+        "1": 716,
+        "2": 32946,
+        "3": 2,
+        "4": 1,
+        "5": 1
+      },
+      "edges": 37361,
+      "graph_file": "datasets/netflow-s/graph/Ndata.graph",
+      "isolates": 8767,
+      "largest_component_share": 0.56928,
+      "sha256": "0424ccd62baa725f6f98b21151e5667ab65321f10164941c0bf93f1bc707a5e6",
+      "vertices": 50000
+    },
+    "XL": {
+      "P50": 1,
+      "P95": 2,
+      "P99": 7,
+      "components": 17707,
+      "degree_max": 41994,
+      "degree_mean": 1.98685,
+      "density": 1.986851986851987e-06,
+      "edge_labels": {
+        "0": 389554,
+        "1": 747,
+        "2": 603120,
+        "3": 2,
+        "4": 1,
+        "5": 1
+      },
+      "edges": 993425,
+      "graph_file": "datasets/netflow-xl/graph/Ndata.graph",
+      "isolates": 12312,
+      "largest_component_share": 0.972322,
+      "sha256": "33028db08f0877aed4787a837987948f2854d32578296f8d0e34ccffe2d8ffe5",
+      "vertices": 1000000
+    },
+    "XS": {
+      "P50": 1,
+      "P95": 1,
+      "P99": 4,
+      "components": 3064,
+      "degree_max": 5366,
+      "degree_mean": 1.4446,
+      "density": 0.00014447444744474446,
+      "edge_labels": {
+        "0": 572,
+        "1": 606,
+        "2": 6041,
+        "3": 2,
+        "4": 1,
+        "5": 1
+      },
+      "edges": 7223,
+      "graph_file": "datasets/netflow-xs/graph/Ndata.graph",
+      "isolates": 2039,
+      "largest_component_share": 0.5377,
+      "sha256": "082a96cb554eccb4db1bf084ce79406f774d666c30cf1c5b465068eb3681e917",
+      "vertices": 10000
+    }
+  },
+  "namespace": "Original unsigned NewSP vertex IDs, no relabeling",
+  "validation": "PASS"
+}

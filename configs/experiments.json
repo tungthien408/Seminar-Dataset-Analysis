@@ -1,0 +1,22 @@
+{
+  "engines": ["E1", "E2"],
+  "official_repetitions": 5,
+  "graphs": ["XS", "S", "M", "L", "XL"],
+  "streams": ["Ninsertion", "Ndeletion10", "Ndeletion20", "Ndeletion30", "Ndeletion40", "Ndeletion50"],
+  "common_updates": 1000,
+  "native_updates": 10000,
+  "ownership_order": ["EXP01", "EXP02", "EXP04", "EXP06", "EXP07", "EXP08"],
+  "experiments": {
+    "EXP01": {"kind": "CORE", "graphs": "ALL", "suite": "CONFIGURED_CORE", "k": [1], "streams": ["Ninsertion"]},
+    "EXP02": {"kind": "CORE", "graphs": ["M"], "suite": "APX35", "k": [0, 1], "streams": ["Ninsertion"]},
+    "EXP03": {"kind": "ANALYSIS", "required": ["EXP02"], "optional": ["EXP07"]},
+    "EXP04": {"kind": "CORE", "graphs": ["M"], "suite": "CONFIGURED_CORE", "k": [1], "streams": "ALL"},
+    "EXP05": {"kind": "ANALYSIS", "required": ["EXP01", "EXP04"], "optional": ["EXP08"], "prefixes": [100, 500, 1000, 5000, 10000]},
+    "EXP06": {"kind": "OPTIONAL", "graphs": ["M"], "suite": "EXTENDED", "k": "ALL", "streams": ["Ninsertion"]},
+    "EXP07": {"kind": "OPTIONAL", "graphs": ["M"], "suite": "EXACT_ONLY25", "k": [0], "streams": ["Ninsertion"]},
+    "EXP08": {"kind": "OPTIONAL", "graphs": ["M", "L", "XL"], "suite": "CORE12", "k": [1], "streams": ["Ninsertion", "Ndeletion50"], "native": true},
+    "EXP09": {"kind": "ANALYSIS", "required": ["EXP01", "EXP02", "EXP04"], "optional": ["EXP06", "EXP07", "EXP08"]},
+    "PILOT_D4": {"kind": "PILOT", "graphs": ["XS", "S"], "suite": "PILOT8", "k": [0, 1], "streams": ["Ninsertion", "Ndeletion50"], "updates": 100, "repetitions": 1,
+      "large": {"graphs": ["M", "L", "XL"], "updates": [100, 1000], "queries": 1}}
+  }
+}
