@@ -326,6 +326,45 @@ class FixtureSession(unittest.TestCase):
         report = aggregate([archive], self.root / "analysis", figures=False)
         self.assertEqual(next(iter(report["cohorts"].values()))["matched_pairs"], 0)
 
+    def test_single_engine_pilot_scope_and_resume(self):
+        both_roots = dict(self.roots)
+        self.roots.pop("E1")
+        result = self.run_pilot(engine="E2")
+        self.assertEqual(result["scope"], "SINGLE_ENGINE_DIAGNOSTIC")
+        self.assertEqual(result["statuses"], {"SUCCESS": 1})
+        self.assertEqual(result["pending"], 0)
+        archive = Path(result["archives"]["evidence_final"]["path"])
+        with ZipFile(archive) as bundle:
+            evidence = json.loads(bundle.read(ARCHIVE_MANIFEST))
+            self.assertEqual(evidence["kind"], "D3_SINGLE_ENGINE_PILOT")
+            row = json.loads(bundle.read("run_ledger.jsonl"))
+            self.assertEqual(
+                (row["engine"], row["order_in_pair"], row["correctness"]), ("E2", 2, "UNCOMPARED")
+            )
+        resumed = self.run_pilot(engine="E2", resume=archive)
+        self.assertEqual(resumed["statuses"], {"SUCCESS": 1})
+        self.roots = both_roots
+        blocked = self.run_pilot(resume=archive)
+        self.assertEqual(blocked["status"], "BLOCKED")
+        with self.assertRaisesRegex(ValueError, "Single-engine pilot evidence"):
+            aggregate([archive], self.root / "single-analysis", figures=False)
+
+    def test_official_single_engine_is_blocked(self):
+        result = run_experiment(
+            self.kit,
+            self.config,
+            self.plan(),
+            "PILOT_D4",
+            "OFFICIAL",
+            self.workload,
+            self.roots,
+            self.root / "output",
+            fixtures=True,
+            engine="E1",
+        )
+        self.assertEqual(result["status"], "BLOCKED")
+        self.assertTrue(any("Single-engine" in reason for reason in result["admission_blockers"]))
+
     def test_active_deadline_snapshot_and_resume(self):
         self.config["resource_policy"].update(checkpoint_seconds=0.65, safe_stop_seconds=1.35)
         self.package("E2", hang_on_attempt=1)

@@ -26,6 +26,7 @@ def main(argv: list[str] | None = None) -> int:
         command.add_argument("--workload", type=Path, required=command is prep)
     execute.add_argument("--mode", choices=("DRY_RUN", "PILOT", "OFFICIAL"), default="DRY_RUN")
     execute.add_argument("--experiment", default="PILOT_D4")
+    execute.add_argument("--engine", choices=("E1", "E2", "BOTH"), default="BOTH")
     execute.add_argument("--e1", type=Path)
     execute.add_argument("--e2", type=Path)
     execute.add_argument("--approval", type=Path)
@@ -58,6 +59,7 @@ def main(argv: list[str] | None = None) -> int:
                 resume=args.resume,
                 approval=args.approval,
                 start=args.session_start,
+                engine=args.engine,
             )
     elif args.action == "aggregate":
         result = aggregate(

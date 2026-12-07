@@ -21,12 +21,14 @@ from .artifacts import (
 )
 from .engines import parse_if4, verify_if5
 from .plan import slots
-from .journal import ARCHIVE_MANIFEST, _pair_selection, _verified_history
+from .journal import ARCHIVE_MANIFEST, SINGLE_ENGINE_EVIDENCE, _pair_selection, _verified_history
 from .statistics import describe, event_signature, run_metrics
 
 
 def _load_evidence(path: Path, scratch: Path) -> tuple[dict, list[dict], Path]:
     manifest = verify_zip(path, ARCHIVE_MANIFEST, "files")
+    if manifest["kind"] == SINGLE_ENGINE_EVIDENCE:
+        raise ValueError(f"Single-engine pilot evidence is diagnostic only: {path}")
     if manifest["kind"] != "D3_EVIDENCE":
         raise ValueError(f"Unexpected archive type: {path}")
     extract_verified(path, scratch, manifest, "files", ARCHIVE_MANIFEST)
@@ -42,6 +44,7 @@ def _load_evidence(path: Path, scratch: Path) -> tuple[dict, list[dict], Path]:
         or identity(bound) != lock["compatibility_id"]
         or manifest["plan_id"] != plan["plan_id"]
         or lock["plan_id"] != plan["plan_id"]
+        or "single_engine" in lock
         or lock["config_sha256"] != identity(config)
         or plan["config_sha256"] != identity(config)
         or identity({k: v for k, v in plan.items() if k != "plan_id"}) != plan["plan_id"]
