@@ -66,3 +66,11 @@ Người dùng duyệt Gate B1 cho đúng bốn tệp có tên trong registry v�
 - Chuyển mục tiêu benchmark sang Kaggle CPU theo phê duyệt của Lead cho D3/D4. D3 dùng supervisor lấy mẫu RSS toàn process tree, ghi khoảng lấy mẫu và kiểm tra tài nguyên. D4 vẫn phải xác minh cách enforce trên Kaggle và chốt policy.
 - Checkpoint chạy ở luồng xuất riêng để tiếp tục giám sát engine. Resume ưu tiên giữ cặp trong cùng phiên và giữ lịch sử cặp dở. Lượt bị gián đoạn bởi phiên giữ trạng thái riêng. Aggregation chỉ tính speedup từ hai lượt đầy đủ cùng phiên, cùng điều kiện đo và có parity. Các môi trường khác nhau có báo cáo coverage riêng.
 - Intake thực yêu cầu engine package được owner xác minh, có IF-4/IF-5 verifier cho NetFlow, và pin riêng. Fixture IF-5 hiện tại chưa đủ để mở official. Quyết định cấu hình và điều kiện mở cổng lưu ở [báo cáo D3](../GATE_D3_REPORT.md).
+
+## Gate D3 · Handoff ứng viên E2 C1
+
+- Dùng RF65 nguyên bản từ RF69-R1, release `E2_C1_DM_B_LEGACY`. Config và freeze vẫn theo hồ sơ owner. Adapter truyền raw G₀, Q và S từ D2, dùng native IF-4 bound và kiểm hoạt động DM-B theo native receipt.
+- ZIP D2 đính kèm thuộc run `20261207T003204Z-cc6bfe0276b3` và bị đối chiếu pin D3 từ chối. Dùng bản có sẵn của run `20261207T003117Z-4d3eb9eb6724`, trùng SHA-256 và inventory của D3.
+- `d3-netflow-v1` mở rộng khâu đối chiếu case IF-4/5 bằng đăng ký được tạo từ plan và workload đã ghim. Byte hashes, semantic binding, tọa độ Q, thứ tự S và receipt đều tham gia kiểm tra. Đăng ký ứng viên chờ Quang Thắng và Lead duyệt để cấp pin.
+- Tách hàm staging hiện có của D3 để harness E2 dùng cùng đường thực thi với runner. Phạm vi kiểm local là tám case NetFlow XS/S, mỗi case 100 update. Legacy fixtures và qualification RF65/RF69 được kiểm riêng. Qualification local dùng Linux `wait4` ghi RSS do máy thiếu GNU `/usr/bin/time`.
+- Phê duyệt pin, real E1, xác minh Kaggle và đánh giá fallback nằm ở bước review và D4. Thiết kế workload, thứ tự cặp, phép đo và chính sách tài nguyên dùng cấu hình D3 đã duyệt.

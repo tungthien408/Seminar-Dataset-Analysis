@@ -243,6 +243,18 @@ def _prepare(zip_path: Path, dest: Path, config: dict, plan: dict, assigned: lis
     return prepared
 
 
+def _stage_engine(package: dict, target: Path) -> dict:
+    source = Path(package["root"])
+    for name in [*package["files"], "engine_manifest.json"]:
+        file = member(target, name)
+        file.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(member(source, name), file)
+        file.chmod(0o555 if name == package["binary"] else 0o444)
+    staged = {**package, "root": str(target)}
+    verify_package(staged)
+    return staged
+
+
 def _active(
     run: Path,
     attempt: dict,
@@ -605,17 +617,10 @@ def run_experiment(
         with TemporaryDirectory(dir=run.parent, prefix=".d3-inputs-") as root:
             if pending and time.monotonic() + policy["minimum_launch_seconds"] < deadline:
                 paths = _prepare(workload, Path(root) / "inputs", config, plan, pending)
-                staged_engines = {}
-                for engine, package in checks["packages"].items():
-                    source = Path(package["root"])
-                    target = Path(root) / engine
-                    for name in [*package["files"], "engine_manifest.json"]:
-                        file = member(target, name)
-                        file.parent.mkdir(parents=True, exist_ok=True)
-                        shutil.copyfile(member(source, name), file)
-                        file.chmod(0o555 if name == package["binary"] else 0o444)
-                    staged_engines[engine] = {**package, "root": str(target)}
-                    verify_package(staged_engines[engine])
+                staged_engines = {
+                    engine: _stage_engine(package, Path(root) / engine)
+                    for engine, package in checks["packages"].items()
+                }
                 for index, slot in enumerate(pending, 1):
                     checkpoints.tick()
                     if time.monotonic() + policy["minimum_launch_seconds"] >= deadline:
