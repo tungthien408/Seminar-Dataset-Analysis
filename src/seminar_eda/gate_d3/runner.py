@@ -645,6 +645,7 @@ def run_experiment(
     progress = _progress(run, rows, assigned, reused, session_id, single_engine=single_engine)
     deadline = start + policy["safe_stop_seconds"]
     ordinals = Counter(row["slot_id"] for row in rows)
+    session_error = None
     try:
         done = completed_slots(rows, assigned, single_engine)
         pending = [slot for slot in assigned if slot["slot_id"] not in done]
@@ -702,16 +703,16 @@ def run_experiment(
                         break
             checkpoints.tick()
     except (OSError, ValueError, KeyError) as error:
-        write_json(run / "session_error.json", {"message": str(error), "time_utc": utc()})
+        session_error = {"message": str(error), "time_utc": utc()}
+        error_log = run / "session_errors" / f"{session_id}.json"
+        error_log.parent.mkdir(exist_ok=True)
+        write_json(error_log, session_error)
     finally:
         progress = _progress(run, rows, assigned, reused, session_id, single_engine=single_engine)
         if time.monotonic() - start >= policy["checkpoint_seconds"]:
             checkpoints.tick()
         checkpoints.finish(progress["pending"])
 
-    session_error = (
-        read_json(run / "session_error.json") if (run / "session_error.json").exists() else None
-    )
     return {
         **report,
         **progress,

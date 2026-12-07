@@ -390,6 +390,29 @@ class FixtureSession(unittest.TestCase):
         report = aggregate([latest, mid_final], self.root / "mid-analysis", figures=False)
         self.assertEqual(next(iter(report["cohorts"].values()))["matched_pairs"], 1)
 
+    def test_resume_keeps_session_errors_in_history(self):
+        errors = {}
+        checkpoint = None
+        for message in ("could not stage inputs", "staging disk unavailable"):
+            with patch("seminar_eda.gate_d3.runner._prepare", side_effect=OSError(message)):
+                failed = self.run_pilot(resume=checkpoint)
+            self.assertEqual(failed["status"], "PARTIAL")
+            self.assertEqual(failed["session_error"]["message"], message)
+            errors[failed["session_id"]] = failed["session_error"]
+            checkpoint = Path(failed["archives"]["checkpoint_latest"]["path"])
+
+        resumed = self.run_pilot(resume=checkpoint)
+        self.assertEqual(resumed["statuses"], {"SUCCESS": 2})
+        self.assertEqual((resumed["status"], resumed["pending"]), ("COMPLETE", 0))
+        self.assertIsNone(resumed["session_error"])
+        evidence = Path(resumed["archives"]["evidence_final"]["path"])
+        verify_zip(evidence, ARCHIVE_MANIFEST, "files")
+        with ZipFile(evidence) as bundle:
+            for session_id, error in errors.items():
+                self.assertEqual(
+                    json.loads(bundle.read(f"session_errors/{session_id}.json")), error
+                )
+
     def test_if4_if5_and_input_bindings(self):
         result = self.run_pilot()
         run = Path(result["run_path"])
