@@ -74,3 +74,8 @@ Người dùng duyệt Gate B1 cho đúng bốn tệp có tên trong registry v�
 - `d3-netflow-v1` mở rộng khâu đối chiếu case IF-4/5 bằng đăng ký được tạo từ plan và workload đã ghim. Byte hashes, semantic binding, tọa độ Q, thứ tự S và receipt đều tham gia kiểm tra. Đăng ký ứng viên chờ Quang Thắng và Lead duyệt để cấp pin.
 - Tách hàm staging hiện có của D3 để harness E2 dùng cùng đường thực thi với runner. Phạm vi kiểm local là tám case NetFlow XS/S, mỗi case 100 update. Legacy fixtures và qualification RF65/RF69 được kiểm riêng. Qualification local dùng Linux `wait4` ghi RSS do máy thiếu GNU `/usr/bin/time`.
 - Phê duyệt pin, real E1, xác minh Kaggle và đánh giá fallback nằm ở bước review và D4. Thiết kế workload, thứ tự cặp, phép đo và chính sách tài nguyên dùng cấu hình D3 đã duyệt.
+
+## Gate D3 · Bàn giao Master Notebook và kit cho nhóm
+
+- Master dùng một Configuration Cell với lựa chọn lưu được qua Save & Run All. Bốn mode giữ nguyên. E2 smoke trên host đích dùng cell tạm ở ngoài Master và candidate manifest pin được chỉ định.
+- Pilot chẩn đoán E1 hoặc E2 dùng tập slot nguyên gốc của engine được chọn trong PILOT_D4. Runner giữ order trong cặp để tương thích IF-5. ZIP và resume lock ghi scope một engine. Aggregation cặp từ chối loại evidence này. D4 theo cặp và official giữ nguyên workload, số lần lặp, admission và policy.

@@ -12,13 +12,18 @@ from .artifacts import archive_files, encode, identity, member, read_json, verif
 from .engines import jsonl, verify_if5
 
 ARCHIVE_MANIFEST = "archive_manifest.json"
+SINGLE_ENGINE_EVIDENCE = "D3_SINGLE_ENGINE_PILOT"
 TERMINAL = {"SUCCESS", "FAILED", "TIMEOUT", "RESOURCE_LIMIT", "BLOCKED"}
+
+
+def evidence_kind(lock: dict) -> str:
+    return SINGLE_ENGINE_EVIDENCE if "single_engine" in lock else "D3_EVIDENCE"
 
 
 def _checkpoint_meta(path: Path, experiment: str, lock: dict) -> dict:
     verified = verify_zip(path, ARCHIVE_MANIFEST, "files")
     for key, expected in (
-        ("kind", "D3_EVIDENCE"),
+        ("kind", evidence_kind(lock)),
         ("experiment", experiment),
         ("compatibility_id", lock["compatibility_id"]),
     ):
@@ -51,6 +56,16 @@ def _pair_selection(rows: list[dict], assigned: list[dict], *, partial: bool = F
     return selected
 
 
+def completed_slots(rows: list[dict], assigned: list[dict], single_engine: str | None) -> dict:
+    if single_engine is None:
+        return _pair_selection(rows, assigned)
+    return {
+        row["slot_id"]: row
+        for row in rows
+        if row["engine"] == single_engine and row["status"] in TERMINAL
+    }
+
+
 def _append(run: Path, row: dict) -> None:
     with (run / "run_ledger.jsonl").open("ab") as out:
         out.write(encode(row) + b"\n")
@@ -65,8 +80,10 @@ def _progress(
     reused: list[dict],
     session_id: str,
     active: dict | None = None,
+    *,
+    single_engine: str | None = None,
 ) -> dict:
-    selected = _pair_selection(rows, assigned)
+    selected = completed_slots(rows, assigned, single_engine)
     outcomes = Counter(row["status"] for row in selected.values())
     partial = [row for row in rows if row["slot_id"] not in selected]
     result = {
@@ -129,7 +146,10 @@ class Checkpoints:
 
         def archive():
             try:
-                name = f"{self.meta['experiment']}_{label}_{self.meta['session_id']}.zip"
+                prefix = self.meta["experiment"]
+                if self.meta.get("kind") == SINGLE_ENGINE_EVIDENCE:
+                    prefix += f"_single_{self.meta['single_engine']}"
+                name = f"{prefix}_{label}_{self.meta['session_id']}.zip"
                 target = self.output / name
                 checksum = archive_files(
                     target,

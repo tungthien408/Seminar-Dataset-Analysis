@@ -34,6 +34,8 @@ from seminar_eda.gate_d3.supervisor import environment  # noqa: E402
 
 EXPERIMENT = "PILOT_D4"
 QUERIES = {"Nquery180_6/Q_87", "Nquery150_8/Q_31"}
+EXPECTED_CASES = 8
+EXPECTED_CONTROLS = 30
 
 
 def reject(results: list, name: str, want: str, action) -> None:
@@ -55,8 +57,9 @@ def controls(
     results = []
     reject(results, "bad manifest pin", "manifest SHA-256", lambda: adapter(source, "0" * 64, "E2"))
     bad = scratch / "bad-package"
-    shutil.copytree(source, bad)
+    _stage_engine(adapter(source, pin, "E2"), bad)
     binary = bad / package["binary"]
+    binary.chmod(0o755)
     with binary.open("ab") as out:
         out.write(b"damage")
     reject(
@@ -213,7 +216,7 @@ def controls(
     return results
 
 
-def run(workload: Path, source: Path, pin: str, evidence: Path) -> None:
+def run(workload: Path, source: Path, pin: str, evidence: Path) -> int:
     """Use unchanged D3 planning, input staging and supervised attempt execution."""
     config = read_config(ROOT / "configs")
     plan = make_plan(config, ROOT / "configs/gate_d3_manifests")
@@ -223,8 +226,13 @@ def run(workload: Path, source: Path, pin: str, evidence: Path) -> None:
         for slot in slots(plan, config, EXPERIMENT)
         if slot["engine"] == "E2" and plan["cases"][slot["workload_id"]]["query_id"] in QUERIES
     ]
-    if len(selected) != 8:
-        raise ValueError("Expected eight preselected XS/S test workloads")
+    cases = [plan["cases"][slot["workload_id"]] for slot in selected]
+    if (
+        len(cases) != EXPECTED_CASES
+        or {case["graph"] for case in cases} != {"XS", "S"}
+        or {case["updates"] for case in cases} != {100}
+    ):
+        raise ValueError("Expected eight preselected XS/S test workloads of 100 updates each")
     candidate = adapter(source, pin, "E2")
     evidence.mkdir()
     (evidence / "attempts").mkdir()
@@ -303,29 +311,44 @@ def run(workload: Path, source: Path, pin: str, evidence: Path) -> None:
                 if row["status"] == "SUCCESS":
                     folder = evidence / row["artifact_dir"]
                     steps = jsonl(folder / row["outcome"]["report"])[:-1]
+                    observation = row["outcome"]["observation"]
+                    outcome["verified_updates"] = len(steps)
+                    outcome.update({key: observation[key] for key in ("if4_check", "if5_check")})
                     for field in ("n_entered", "n_exited"):
                         outcome[field] = sum(step[field] for step in steps)
                 outcomes.append(outcome)
+                write_json(evidence / "smoke-summary.json", outcomes)
                 print(outcome, flush=True)
-            write_json(evidence / "smoke-summary.json", outcomes)
-            first = next(row for row in outcomes if row["status"] == "SUCCESS")
-            folder = evidence / "attempts" / first["run_id"]
-            key = read_json(folder / "request.json")["workload_id"]
-            results = controls(scratch, source, pin, staged, folder, paths_by_id[key]["operations"])
+            verified = [
+                row
+                for row in outcomes
+                if row["status"] == "SUCCESS"
+                and row["verified_updates"] == 100
+                and row["if4_check"] == row["if5_check"] == "PASS"
+            ]
+            results = []
+            if verified:
+                folder = evidence / "attempts" / verified[0]["run_id"]
+                key = read_json(folder / "request.json")["workload_id"]
+                results = controls(
+                    scratch, source, pin, staged, folder, paths_by_id[key]["operations"]
+                )
             write_json(evidence / "negative-controls.json", results)
             print(f"{len(results)} negative controls rejected", flush=True)
+            print(f"{len(verified)}/{EXPECTED_CASES} workloads verified", flush=True)
+            return 0 if len(verified) == EXPECTED_CASES and len(results) == EXPECTED_CONTROLS else 1
     finally:
         checkpoint.executor.shutdown()
 
 
-def main() -> None:
+def main() -> int:
     """Read paths and a separately supplied candidate manifest checksum."""
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("--workload", "--package", "--evidence"):
         parser.add_argument(arg, type=Path, required=True)
     parser.add_argument("--manifest-sha256", required=True)
     args = parser.parse_args()
-    run(
+    return run(
         args.workload.resolve(),
         args.package.resolve(),
         args.manifest_sha256,
@@ -334,4 +357,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

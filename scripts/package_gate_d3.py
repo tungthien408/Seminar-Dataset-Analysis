@@ -44,10 +44,12 @@ def main() -> None:
         for name in (
             "GATE_D3_QUICKSTART.md",
             "GATE_D3_REPORT.md",
+            "TEAM_HANDOFF.md",
             "VISUALIZATION_GUIDELINES.md",
             "pyproject.toml",
             "uv.lock",
             "scripts/run_gate_d3.py",
+            "scripts/check_gate_d3_e2.py",
             "scripts/package_gate_d3.py",
             "notebooks/Seminar_Benchmark_Master.ipynb",
             "src/seminar_eda/__init__.py",

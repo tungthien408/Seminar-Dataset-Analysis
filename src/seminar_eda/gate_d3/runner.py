@@ -38,9 +38,10 @@ from .journal import (
     Checkpoints,
     _append,
     _checkpoint_meta,
-    _pair_selection,
     _progress,
     _verified_history,
+    completed_slots,
+    evidence_kind,
 )
 from .plan import slots
 from .supervisor import environment, supervise
@@ -79,6 +80,7 @@ def preflight(
     approval: Path | None = None,
     *,
     fixtures: bool = False,
+    engine: str = "BOTH",
 ) -> dict:
     spec = config["experiments"]["experiments"][experiment]
     registry = config["engine_registry"]
@@ -106,21 +108,26 @@ def preflight(
             verified_d2(workload, config["gate_d3"]["d2"])
         except (ValueError, OSError, KeyError, BadZipFile) as error:
             blockers.append(str(error))
-    for engine in config["experiments"]["engines"]:
-        registration = registry["engines"][engine]
-        root = roots.get(engine)
+    if engine not in {"BOTH", *config["experiments"]["engines"]}:
+        raise ValueError(f"Unknown engine selection: {engine}")
+    if engine != "BOTH" and (experiment != "PILOT_D4" or mode == "OFFICIAL"):
+        blockers.append("Single-engine execution is limited to DRY_RUN/PILOT for PILOT_D4")
+    selected_engines = config["experiments"]["engines"] if engine == "BOTH" else [engine]
+    for selected in selected_engines:
+        registration = registry["engines"][selected]
+        root = roots.get(selected)
         pin = registration["package_manifest_sha256"]
         if root is None or not (root / "engine_manifest.json").is_file():
-            missing.append(f"{engine}/engine_manifest.json")
+            missing.append(f"{selected}/engine_manifest.json")
         if not pin:
             blockers.append(registration["status"])
         if root is not None and pin:
             try:
-                package = adapter(root, pin, engine, fixtures=fixtures)
+                package = adapter(root, pin, selected, fixtures=fixtures)
                 for key in ("measurement_mode", "timing_contract"):
                     if package[key] != registry[key]:
-                        raise ValueError(f"{engine} incompatible {key}")
-                packages[engine] = package
+                        raise ValueError(f"{selected} incompatible {key}")
+                packages[selected] = package
             except (ValueError, OSError, KeyError) as error:
                 blockers.append(str(error))
     if (
@@ -188,7 +195,9 @@ def preflight(
     }
 
 
-def _lock(root: Path, config: dict, plan: dict, mode: str, checks: dict) -> dict:
+def _lock(
+    root: Path, config: dict, plan: dict, mode: str, checks: dict, single_engine: str | None
+) -> dict:
     source = runner_identity(root)
     bound = {
         "plan_id": plan["plan_id"],
@@ -199,6 +208,8 @@ def _lock(root: Path, config: dict, plan: dict, mode: str, checks: dict) -> dict
         "environment": checks["environment"],
         "engines": {key: adapter_identity(value) for key, value in checks["packages"].items()},
     }
+    if single_engine is not None:
+        bound["single_engine"] = single_engine
     return {**bound, "compatibility_id": identity(bound)}
 
 
@@ -416,8 +427,16 @@ def _active(
     return attempt
 
 
-def summary(config: dict, plan: dict, experiment: str, checks: dict, completed: int = 0) -> dict:
-    schedule = slots(plan, config, experiment)
+def summary(
+    config: dict,
+    plan: dict,
+    experiment: str,
+    checks: dict,
+    completed: int = 0,
+    *,
+    engine: str = "BOTH",
+) -> dict:
+    schedule = _schedule(plan, config, experiment, engine)
     assigned = [row for row in schedule if row["owner"] == experiment]
     reused = [row for row in schedule if row["owner"] != experiment]
     cases = [plan["cases"][name] for name in plan["members"][experiment]]
@@ -425,6 +444,8 @@ def summary(config: dict, plan: dict, experiment: str, checks: dict, completed: 
     suite = spec.get("suite")
     return {
         "experiment": experiment,
+        "engine": engine,
+        "scope": "PAIRED" if engine == "BOTH" else "SINGLE_ENGINE_DIAGNOSTIC",
         "plan_id": plan["plan_id"],
         "query_suite": config["gate_d3"]["core_suite"] if suite == "CONFIGURED_CORE" else suite,
         "graph_variants": sorted({row["graph"] for row in cases}),
@@ -444,6 +465,10 @@ def summary(config: dict, plan: dict, experiment: str, checks: dict, completed: 
     }
 
 
+def _schedule(plan: dict, config: dict, experiment: str, engine: str) -> list[dict]:
+    return [row for row in slots(plan, config, experiment) if engine in ("BOTH", row["engine"])]
+
+
 def run_experiment(
     kit: Path,
     config: dict,
@@ -458,6 +483,7 @@ def run_experiment(
     approval: Path | None = None,
     start: float | None = None,
     fixtures: bool = False,
+    engine: str = "BOTH",
 ) -> dict:
     start = time.monotonic() if start is None else start
     if mode not in {"DRY_RUN", "PILOT", "OFFICIAL"}:
@@ -466,17 +492,22 @@ def run_experiment(
     if spec["kind"] == "ANALYSIS":
         if mode != "DRY_RUN":
             raise ValueError("Use ANALYSIS for an analysis-only experiment")
+        if engine != "BOTH":
+            raise ValueError("Analysis requires paired evidence (BOTH)")
         return {
             **summary(config, plan, experiment, {"missing": [], "blockers": []}),
             "status": "DRY_RUN",
             "analysis_dependencies": {"required": spec["required"], "optional": spec["optional"]},
         }
-    checks = preflight(config, plan, experiment, mode, workload, roots, approval, fixtures=fixtures)
-    schedule = slots(plan, config, experiment)
+    checks = preflight(
+        config, plan, experiment, mode, workload, roots, approval, fixtures=fixtures, engine=engine
+    )
+    single_engine = None if engine == "BOTH" else engine
+    schedule = _schedule(plan, config, experiment, engine)
     assigned = [row for row in schedule if row["owner"] == experiment]
     reused = [row for row in schedule if row["owner"] != experiment]
     lock_mode = ("PILOT" if experiment == "PILOT_D4" else "OFFICIAL") if mode == "DRY_RUN" else mode
-    lock = _lock(kit, config, plan, lock_mode, checks)
+    lock = _lock(kit, config, plan, lock_mode, checks, single_engine)
     session_id = f"d3_{datetime.now(UTC):%Y%m%dT%H%M%SZ}_{uuid4().hex[:12]}"
     prior = None
     if resume:
@@ -489,7 +520,7 @@ def run_experiment(
         with ZipFile(resume) as archive:
             restored = decode(archive.read("progress.json"))
             completed = restored["completed"]
-    report = summary(config, plan, experiment, checks, completed)
+    report = summary(config, plan, experiment, checks, completed, engine=engine)
     if mode == "DRY_RUN" or checks["blockers"] or checks["missing"]:
         result = {
             **report,
@@ -595,25 +626,28 @@ def run_experiment(
             "plan_id": plan["plan_id"],
             "lock_id": lock["compatibility_id"],
             "mode": mode,
+            "engine": engine,
+            "scope": report["scope"],
             "fixture": fixtures,
             "input_sha256": plan["input_sha256"],
         },
     )
     meta = {
-        "kind": "D3_EVIDENCE",
+        "kind": evidence_kind(lock),
         "experiment": experiment,
         "session_id": session_id,
         "compatibility_id": lock["compatibility_id"],
         "plan_id": plan["plan_id"],
     }
+    if single_engine is not None:
+        meta["single_engine"] = single_engine
     checkpoints = Checkpoints(run, output, start, policy, meta)
-    progress = _progress(run, rows, assigned, reused, session_id)
+    progress = _progress(run, rows, assigned, reused, session_id, single_engine=single_engine)
     deadline = start + policy["safe_stop_seconds"]
     ordinals = Counter(row["slot_id"] for row in rows)
     try:
-        pending = [
-            slot for slot in assigned if slot["slot_id"] not in _pair_selection(rows, assigned)
-        ]
+        done = completed_slots(rows, assigned, single_engine)
+        pending = [slot for slot in assigned if slot["slot_id"] not in done]
         with TemporaryDirectory(dir=run.parent, prefix=".d3-inputs-") as root:
             if pending and time.monotonic() + policy["minimum_launch_seconds"] < deadline:
                 paths = _prepare(workload, Path(root) / "inputs", config, plan, pending)
@@ -650,6 +684,7 @@ def run_experiment(
                         reused,
                         session_id,
                         {k: v for k, v in execution.items() if k != "case"},
+                        single_engine=single_engine,
                     )
                     row = _active(
                         run,
@@ -662,14 +697,14 @@ def run_experiment(
                         deadline,
                     )
                     rows.append(row)
-                    progress = _progress(run, rows, assigned, reused, session_id)
+                    _progress(run, rows, assigned, reused, session_id, single_engine=single_engine)
                     if row["status"] == "SESSION_INTERRUPTED":
                         break
             checkpoints.tick()
     except (OSError, ValueError, KeyError) as error:
         write_json(run / "session_error.json", {"message": str(error), "time_utc": utc()})
     finally:
-        progress = _progress(run, rows, assigned, reused, session_id)
+        progress = _progress(run, rows, assigned, reused, session_id, single_engine=single_engine)
         if time.monotonic() - start >= policy["checkpoint_seconds"]:
             checkpoints.tick()
         checkpoints.finish(progress["pending"])
